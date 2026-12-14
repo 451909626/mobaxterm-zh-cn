@@ -33,6 +33,14 @@ def manifests(repo):
     return sorted(result, key=lambda v: version_tuple(v["upstream_version"]))
 
 
+def plugin_names(version):
+    """Keep the official plugin set. Starting with 26.7 only the x64 file ships."""
+    files = version["files"]
+    if "CygUtils64.plugin" not in files:
+        raise ValueError("Missing required 64-bit plugin in manifest")
+    return tuple(name for name in ("CygUtils.plugin", "CygUtils64.plugin") if name in files)
+
+
 def read_metadata(data):
     import pefile
     try:
@@ -107,6 +115,8 @@ def assess_source(repo, files, archive_hash=None):
             errors.append("Official ZIP SHA-256 mismatch")
         if main != found["upstream_main_name"]:
             errors.append("Original executable filename mismatch")
+        if set(files) - set(found["files"]):
+            errors.append("Unexpected executable or plugin for this version")
         for name, expected in found["files"].items():
             if name not in files or hashlib.sha256(files[name]).hexdigest() != expected:
                 errors.append("Original file SHA-256 mismatch or missing: " + name)

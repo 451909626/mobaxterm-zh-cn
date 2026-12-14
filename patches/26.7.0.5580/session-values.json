@@ -1,0 +1,557 @@
+{
+  "schema": 1,
+  "upstream_version": "26.7.0.5580",
+  "source_sha256": "e369cf998f0370a878396ca2d1aa1709b8203038f098c08aa3ed0c87fa1a48de",
+  "sites": [
+    {
+      "control": "FormSessionEdit.PC1.TabTerminal.sComboBox4",
+      "kind": "item",
+      "vmt_register": "ebx",
+      "rva": 4958647,
+      "before_hex": "8b18ff530c",
+      "context_before_hex": "0300008bc38b10ff92cc0000008bd08d4dd48b833c020000",
+      "source_consumer": "CreerTermPuTTYConf"
+    },
+    {
+      "control": "FormSessionEdit.PC1.TabTerminal.sComboBox4",
+      "kind": "item",
+      "vmt_register": "edi",
+      "rva": 4972658,
+      "before_hex": "8b38ff570c",
+      "context_before_hex": "10ff92cc0000008bd08d4d888b86400300008b803c020000",
+      "source_consumer": "LaunchSession"
+    },
+    {
+      "control": "FormSessionEdit.PC1.TabTerminal.sComboBox4",
+      "kind": "indexof",
+      "vmt_register": "",
+      "rva": 4976091,
+      "before_hex": "8b08ff5154",
+      "context_before_hex": "00008b038b906c0600008b068bb8400300008b873c020000",
+      "source_consumer": "LoadDefaultTermSettings"
+    },
+    {
+      "control": "FormSessionEdit.PC1.TabTerminal.sComboBox4",
+      "kind": "indexof",
+      "vmt_register": "",
+      "rva": 4976147,
+      "before_hex": "8b08ff5154",
+      "context_before_hex": "0085c07d358b068bb8400300008b873c020000ba1cf18b00",
+      "source_consumer": "LoadDefaultTermSettings"
+    },
+    {
+      "control": "FormSessionEdit.sBitBtn7",
+      "kind": "caption",
+      "vmt_register": "",
+      "rva": 4977529,
+      "before_hex": "e8d6a0bcff",
+      "context_before_hex": "00817df898feffff75288b45fc8b80fc020000ba64a58c00",
+      "source_consumer": "ChargerLaSession button mode",
+      "source_label": "Save"
+    },
+    {
+      "control": "FormSessionEdit.sBitBtn8",
+      "kind": "caption",
+      "vmt_register": "",
+      "rva": 4977548,
+      "before_hex": "e8c3a0bcff",
+      "context_before_hex": "ba64a58c00e8d6a0bcff8b45fc8b8000030000ba74a58c00",
+      "source_consumer": "ChargerLaSession button mode",
+      "source_label": "Close"
+    },
+    {
+      "control": "FormSessionEdit.sBitBtn7",
+      "kind": "caption",
+      "vmt_register": "",
+      "rva": 4977569,
+      "before_hex": "e8aea0bcff",
+      "context_before_hex": "a58c00e8c3a0bcffeb268b45fc8b80fc020000ba84a58c00",
+      "source_consumer": "ChargerLaSession button mode",
+      "source_label": "OK"
+    },
+    {
+      "control": "FormSessionEdit.sBitBtn8",
+      "kind": "caption",
+      "vmt_register": "",
+      "rva": 4977588,
+      "before_hex": "e89ba0bcff",
+      "context_before_hex": "ba84a58c00e8aea0bcff8b45fc8b8000030000ba90a58c00",
+      "source_consumer": "ChargerLaSession button mode",
+      "source_label": "Cancel"
+    },
+    {
+      "control": "FormSessionEdit.PC1.TabSSH.sComboBox12",
+      "kind": "indexof",
+      "vmt_register": "",
+      "rva": 4991832,
+      "before_hex": "8b08ff5154",
+      "context_before_hex": "90b4ff8b95e8f9ffff8b45fc8b988c0400008b833c020000",
+      "source_consumer": "ChargerLaSession"
+    },
+    {
+      "control": "FormSessionEdit.PC1.sTabSheet18.sComboBox36",
+      "kind": "indexof",
+      "vmt_register": "",
+      "rva": 5018673,
+      "before_hex": "8b08ff5154",
+      "context_before_hex": "27b4ff8b9534ecffff8b45fc8b98380700008b833c020000",
+      "source_consumer": "ChargerLaSession"
+    },
+    {
+      "control": "FormSessionEdit.PC1.TabSSH.sComboBox12",
+      "kind": "text",
+      "vmt_register": "",
+      "rva": 5027098,
+      "before_hex": "e805dfbbff",
+      "context_before_hex": "00508d851cffffff508d9514ffffff8b45fc8b808c040000",
+      "source_consumer": "GetSessionCommandLine"
+    },
+    {
+      "control": "FormSessionEdit.PC1.TabXDMCP.sComboBox9",
+      "kind": "item",
+      "vmt_register": "ebx",
+      "rva": 5032349,
+      "before_hex": "8b18ff530c",
+      "context_before_hex": "8bc38b10ff92cc0000008bd08d8d08fdffff8b833c020000",
+      "source_consumer": "GetSessionCommandLine"
+    },
+    {
+      "control": "FormSessionEdit.PC1.TabXDMCP.sComboBox8",
+      "kind": "item",
+      "vmt_register": "ebx",
+      "rva": 5032435,
+      "before_hex": "8b18ff530c",
+      "context_before_hex": "8bc38b10ff92cc0000008bd08d8d04fdffff8b833c020000",
+      "source_consumer": "GetSessionCommandLine"
+    },
+    {
+      "control": "FormSessionEdit.PC1.TabXDMCP.sComboBox8",
+      "kind": "item",
+      "vmt_register": "ebx",
+      "rva": 5032583,
+      "before_hex": "8b18ff530c",
+      "context_before_hex": "8bc38b10ff92cc0000008bd08d8d00fdffff8b833c020000",
+      "source_consumer": "GetSessionCommandLine"
+    },
+    {
+      "control": "FormSessionEdit.PC1.TabXDMCP.sComboBox8",
+      "kind": "item",
+      "vmt_register": "ebx",
+      "rva": 5032671,
+      "before_hex": "8b18ff530c",
+      "context_before_hex": "8bc38b10ff92cc0000008bd08d8dfcfcffff8b833c020000",
+      "source_consumer": "GetSessionCommandLine"
+    },
+    {
+      "control": "FormSessionEdit.PC1.TabRDP.sComboBox7",
+      "kind": "item",
+      "vmt_register": "ebx",
+      "rva": 5034208,
+      "before_hex": "8b18ff530c",
+      "context_before_hex": "8bc38b10ff92cc0000008bd08d8d64fcffff8b833c020000",
+      "source_consumer": "GetSessionCommandLine"
+    },
+    {
+      "control": "FormSessionEdit.PC1.TabRDP.CmbZoom",
+      "kind": "item",
+      "vmt_register": "ebx",
+      "rva": 5034278,
+      "before_hex": "8b18ff530c",
+      "context_before_hex": "8bc38b10ff92cc0000008bd08d8d60fcffff8b833c020000",
+      "source_consumer": "GetSessionCommandLine"
+    },
+    {
+      "control": "FormSessionEdit.PC1.TabFTP.sComboBox19",
+      "kind": "item",
+      "vmt_register": "ebx",
+      "rva": 5042781,
+      "before_hex": "8b18ff530c",
+      "context_before_hex": "8bc38b10ff92cc0000008bd08d8d88f9ffff8b833c020000",
+      "source_consumer": "GetSessionCommandLine"
+    },
+    {
+      "control": "FormSessionEdit.PC1.sTabSheet1.sComboBox21",
+      "kind": "item",
+      "vmt_register": "ebx",
+      "rva": 5044911,
+      "before_hex": "8b18ff530c",
+      "context_before_hex": "8bc38b10ff92cc0000008bd08d8dc0f8ffff8b833c020000",
+      "source_consumer": "GetSessionCommandLine"
+    },
+    {
+      "control": "FormSessionEdit.PC1.TabSerial.sComboBox15",
+      "kind": "item",
+      "vmt_register": "ebx",
+      "rva": 5047606,
+      "before_hex": "8b18ff530c",
+      "context_before_hex": "8bc38b10ff92cc0000008bd08d8ddcf7ffff8b833c020000",
+      "source_consumer": "GetSessionCommandLine"
+    },
+    {
+      "control": "FormSessionEdit.PC1.TabMosh.sComboBox24",
+      "kind": "item",
+      "vmt_register": "ebx",
+      "rva": 5052138,
+      "before_hex": "8b18ff530c",
+      "context_before_hex": "008bd08d8dccf6ffff8b45fc8b80280600008b803c020000",
+      "source_consumer": "GetSessionCommandLine"
+    },
+    {
+      "control": "FormSessionEdit.PC1.TabMosh.sComboBox25",
+      "kind": "item",
+      "vmt_register": "ebx",
+      "rva": 5052215,
+      "before_hex": "8b18ff530c",
+      "context_before_hex": "008bd08d8dc8f6ffff8b45fc8b802c0600008b803c020000",
+      "source_consumer": "GetSessionCommandLine"
+    },
+    {
+      "control": "FormSessionEdit.PC1.sTabSheet18.sComboBox36",
+      "kind": "item",
+      "vmt_register": "ebx",
+      "rva": 5053469,
+      "before_hex": "8b18ff530c",
+      "context_before_hex": "008bd08d8d58f6ffff8b45fc8b80380700008b803c020000",
+      "source_consumer": "GetSessionCommandLine"
+    },
+    {
+      "control": "FormSessionEdit.PC1.sTabSheet18.sComboBox36",
+      "kind": "item",
+      "vmt_register": "ebx",
+      "rva": 5067944,
+      "before_hex": "8b18ff530c",
+      "context_before_hex": "cc0000008bd08d8d64ffffff8b83380700008b803c020000",
+      "source_consumer": "CreerUnNomDeSession"
+    },
+    {
+      "control": "FormSessionEdit.PC1.TabXDMCP.sComboBox8",
+      "kind": "text",
+      "vmt_register": "",
+      "rva": 5088955,
+      "before_hex": "e864edbaff",
+      "context_before_hex": "68c6a78d0064ff306489208d45fc508d55f88b833c040000",
+      "source_consumer": "sSpinEdit8Change"
+    },
+    {
+      "control": "FormSessionEdit.PC1.TabXDMCP.sComboBox8",
+      "kind": "text",
+      "vmt_register": "",
+      "rva": 5089152,
+      "before_hex": "e89fecbaff",
+      "context_before_hex": "8b8350040000e871b3f4ff8d45f4508d55f08b833c040000",
+      "source_consumer": "sSpinEdit8Change"
+    },
+    {
+      "control": "FormSessionEdit.PC1.TabTerminal.sComboBox4",
+      "kind": "settext",
+      "vmt_register": "",
+      "rva": 5106392,
+      "before_hex": "e877a9baff",
+      "context_before_hex": "0000e8555bbcffe8b83ffdff8b80400300008b931c790000",
+      "source_consumer": "sBitBtn12Click"
+    },
+    {
+      "control": "FormSessionEdit.PC1.TabTerminal.sComboBox4",
+      "kind": "text",
+      "vmt_register": "",
+      "rva": 5106889,
+      "before_hex": "e856a7baff",
+      "context_before_hex": "8318790000e87164b2ffe8c43dfdff8b80400300008d55e4",
+      "source_consumer": "sBitBtn12Click"
+    },
+    {
+      "control": "FormColorsSelector.sComboBox8",
+      "kind": "item",
+      "vmt_register": "esi",
+      "rva": 5153489,
+      "before_hex": "8b30ff560c",
+      "context_before_hex": "0300008bc68b10ff92cc0000008bd08d4df88b863c020000",
+      "source_consumer": "UpdateThemeButtons"
+    },
+    {
+      "control": "FormColorsSelector.sComboBox8",
+      "kind": "indexof",
+      "vmt_register": "",
+      "rva": 5153609,
+      "before_hex": "8b08ff5154",
+      "context_before_hex": "8b08ff5164eb608b83640300008b803c020000bac4a38e00",
+      "source_consumer": "UpdateThemeButtons"
+    },
+    {
+      "control": "FormColorsSelector.sComboBox8",
+      "kind": "findtext",
+      "vmt_register": "",
+      "rva": 5153833,
+      "before_hex": "e882a41b00",
+      "context_before_hex": "c38bc053565755518814248bd8baa4a48e008b8364030000",
+      "source_consumer": "Built-in theme / persistent directory lookup"
+    },
+    {
+      "control": "FormColorsSelector.sComboBox8",
+      "kind": "item",
+      "vmt_register": "ebx",
+      "rva": 5154037,
+      "before_hex": "8b18ff530c",
+      "context_before_hex": "0300008bc38b10ff92cc0000008bd08d4df88b833c020000",
+      "source_consumer": "sComboBox8Change"
+    },
+    {
+      "control": "FormColorsSelector.sComboBox8",
+      "kind": "findtext",
+      "vmt_register": "",
+      "rva": 5154951,
+      "before_hex": "e824a01b00",
+      "context_before_hex": "8e008b45f48b08ff514c8b45fc8b8064030000bae0a98e00",
+      "source_consumer": "Built-in theme / persistent directory lookup"
+    },
+    {
+      "control": "FormColorsSelector.sComboBox8",
+      "kind": "findtext",
+      "vmt_register": "",
+      "rva": 5155383,
+      "before_hex": "e8749e1b00",
+      "context_before_hex": "0300008b10ff92cc0000008bf0baf0ab8e008b8364030000",
+      "source_consumer": "Built-in theme / persistent directory lookup"
+    },
+    {
+      "control": "FormColorsSelector.sComboBox8",
+      "kind": "findtext",
+      "vmt_register": "",
+      "rva": 5155571,
+      "before_hex": "e8b89d1b00",
+      "context_before_hex": "c98bb2ff8b55f48d45fce886a6b1ff8b55fc8b8364030000",
+      "source_consumer": "Built-in theme / persistent directory lookup"
+    },
+    {
+      "control": "FormColorsSelector.sComboBox8",
+      "kind": "findtext",
+      "vmt_register": "",
+      "rva": 5155640,
+      "before_hex": "e8739d1b00",
+      "context_before_hex": "0300008b10ff92cc0000008bf0baf0ab8e008b8364030000",
+      "source_consumer": "Built-in theme / persistent directory lookup"
+    },
+    {
+      "control": "FormColorsSelector.sComboBox8",
+      "kind": "findtext",
+      "vmt_register": "",
+      "rva": 5156116,
+      "before_hex": "e8979b1b00",
+      "context_before_hex": "0300008b10ff92cc0000008bd88b8664030000bac0ad8e00",
+      "source_consumer": "Built-in theme / persistent directory lookup"
+    },
+    {
+      "control": "FormParams.PC36.OngletProGeneral.ComboPersistentRoot",
+      "kind": "findtext",
+      "vmt_register": "",
+      "rva": 5187456,
+      "before_hex": "e82b211b00",
+      "context_before_hex": "7df800750e33d28bc38b08ff91d0000000eb688b55f88bc3",
+      "source_consumer": "Built-in theme / persistent directory lookup"
+    },
+    {
+      "control": "FormParams.PC36.OngletProGeneral.ComboPersistentRoot",
+      "kind": "findtext",
+      "vmt_register": "",
+      "rva": 5187470,
+      "before_hex": "e81d211b00",
+      "context_before_hex": "000000eb688b55f88bc3e82b211b0085c07c188b55f88bc3",
+      "source_consumer": "Built-in theme / persistent directory lookup"
+    },
+    {
+      "control": "FormParams.PC36.OngletProGeneral.ComboPersistentHome",
+      "kind": "item",
+      "vmt_register": "esi",
+      "rva": 5211418,
+      "before_hex": "8b30ff560c",
+      "context_before_hex": "8bc68b10ff92cc0000008bd08d8d34ffffff8b863c020000",
+      "source_consumer": "SaveParamsToIni"
+    },
+    {
+      "control": "FormParams.PC36.OngletProGeneral.ComboPersistentRoot",
+      "kind": "item",
+      "vmt_register": "esi",
+      "rva": 5211526,
+      "before_hex": "8b30ff560c",
+      "context_before_hex": "8bc68b10ff92cc0000008bd08d8d28ffffff8b863c020000",
+      "source_consumer": "SaveParamsToIni"
+    },
+    {
+      "control": "FormParams.PC36.OngletProGeneral.ComboPersistentIni",
+      "kind": "item",
+      "vmt_register": "esi",
+      "rva": 5211634,
+      "before_hex": "8b30ff560c",
+      "context_before_hex": "8bc68b10ff92cc0000008bd08d8d1cffffff8b863c020000",
+      "source_consumer": "SaveParamsToIni"
+    },
+    {
+      "control": "FormParams.PC36.OngletProGeneral.ComboPersistentRoot",
+      "kind": "item",
+      "vmt_register": "edi",
+      "rva": 5246447,
+      "before_hex": "8b38ff570c",
+      "context_before_hex": "0500008bc68b10ff92cc0000008bd08d4dfc8b863c020000",
+      "source_consumer": "sSpeedButton17Click"
+    },
+    {
+      "control": "FormPortForwarding.PanPrincipal.sScrollBox1.sPanel2.sComboBox1",
+      "kind": "indexof",
+      "vmt_register": "",
+      "rva": 5340127,
+      "before_hex": "8b08ff5154",
+      "context_before_hex": "00e82f6012008b55f48b45fc8b98800300008b833c020000",
+      "source_consumer": "BtnProxyClick"
+    },
+    {
+      "control": "FormPortForwarding.PanPrincipal.sScrollBox1.sPanel2.sComboBox1",
+      "kind": "text",
+      "vmt_register": "",
+      "rva": 5341020,
+      "before_hex": "e8c314b7ff",
+      "context_before_hex": "048b84c3e8030000b201e8b911b3ff8d55ec8b8380030000",
+      "source_consumer": "sBitBtn5Click"
+    },
+    {
+      "control": "FormImportExport.PC1.GB2.sComboBox1",
+      "kind": "item",
+      "vmt_register": "esi",
+      "rva": 5375616,
+      "before_hex": "8b30ff560c",
+      "context_before_hex": "0048755e8d4dfc8b83100300008b803c020000ba01000000",
+      "source_consumer": "sComboBox1Change"
+    },
+    {
+      "control": "FormSessionEdit.PC1.TabSSH.sComboBox12",
+      "kind": "item",
+      "vmt_register": "ebx",
+      "rva": 5611952,
+      "before_hex": "8b18ff530c",
+      "context_before_hex": "8b10ff92cc0000008bd08d4de0a19c3cbd008b833c020000",
+      "source_consumer": "cross_form"
+    },
+    {
+      "control": "FormSessionEdit.PC1.TabTerminal.sComboBox4",
+      "kind": "item",
+      "vmt_register": "ebx",
+      "rva": 5640744,
+      "before_hex": "8b18ff530c",
+      "context_before_hex": "8d50feffffa19c3cbd008b008b80400300008b803c020000",
+      "source_consumer": "cross_form"
+    },
+    {
+      "control": "FormSessionEdit.PC1.TabTerminal.sComboBox4",
+      "kind": "item",
+      "vmt_register": "ebx",
+      "rva": 5641035,
+      "before_hex": "8b18ff530c",
+      "context_before_hex": "8d38feffffa19c3cbd008b008b80400300008b803c020000",
+      "source_consumer": "cross_form"
+    },
+    {
+      "control": "FormSessionEdit.PC1.TabTerminal.sComboBox4",
+      "kind": "item",
+      "vmt_register": "ebx",
+      "rva": 5650048,
+      "before_hex": "8b18ff530c",
+      "context_before_hex": "8d68fcffffa19c3cbd008b008b80400300008b803c020000",
+      "source_consumer": "cross_form"
+    },
+    {
+      "control": "FormSessionEdit.PC1.TabTerminal.sComboBox4",
+      "kind": "item",
+      "vmt_register": "ebx",
+      "rva": 5651410,
+      "before_hex": "8b18ff530c",
+      "context_before_hex": "8df4fbffffa19c3cbd008b008b80400300008b803c020000",
+      "source_consumer": "cross_form"
+    },
+    {
+      "control": "FormSessionEdit.PC1.TabTerminal.sComboBox4",
+      "kind": "item",
+      "vmt_register": "ebx",
+      "rva": 5651912,
+      "before_hex": "8b18ff530c",
+      "context_before_hex": "8dccfbffffa19c3cbd008b008b80400300008b803c020000",
+      "source_consumer": "cross_form"
+    },
+    {
+      "control": "FormSessionEdit.PC1.sTabSheet18.sComboBox36",
+      "kind": "item",
+      "vmt_register": "ebx",
+      "rva": 5659945,
+      "before_hex": "8b18ff530c",
+      "context_before_hex": "8d7cf9ffffa19c3cbd008b008b80380700008b803c020000",
+      "source_consumer": "cross_form"
+    },
+    {
+      "control": "FormSessionEdit.PC1.TabBrowser.ComboWhichBrowser",
+      "kind": "item",
+      "vmt_register": "ebx",
+      "rva": 5996591,
+      "before_hex": "8b18ff530c",
+      "context_before_hex": "feffffa19c3cbd008b008b80500700008b803c0200008bd3",
+      "source_consumer": "cross_form"
+    },
+    {
+      "control": "PathDialogForm.sBitBtn1",
+      "kind": "caption",
+      "vmt_register": "",
+      "rva": 6454411,
+      "before_hex": "e8c417a6ff",
+      "context_before_hex": "8310030000e8d717a6ff8b155c54bd008b128b83fc020000",
+      "source_consumer": "AlphaSkins dialog language refresh",
+      "source_label": "OK",
+      "language_global": 12407900,
+      "source_resource_id": 58992
+    },
+    {
+      "control": "PathDialogForm.sBitBtn2",
+      "kind": "caption",
+      "vmt_register": "",
+      "rva": 6454430,
+      "before_hex": "e8b117a6ff",
+      "context_before_hex": "83fc020000e8c417a6ff8b15cc4fbd008b128b8300030000",
+      "source_consumer": "AlphaSkins dialog language refresh",
+      "source_label": "Cancel",
+      "language_global": 12406732,
+      "source_resource_id": 58991
+    },
+    {
+      "control": "PathDialogForm.sBitBtn3",
+      "kind": "caption",
+      "vmt_register": "",
+      "rva": 6454449,
+      "before_hex": "e89e17a6ff",
+      "context_before_hex": "8300030000e8b117a6ff8b15d447bd008b128b8308030000",
+      "source_consumer": "AlphaSkins dialog language refresh",
+      "source_label": "Create",
+      "language_global": 12404692,
+      "source_resource_id": 58910
+    },
+    {
+      "control": "sColorDialogForm.sBitBtn1",
+      "kind": "caption",
+      "vmt_register": "",
+      "rva": 7598977,
+      "before_hex": "e8cea094ff",
+      "context_before_hex": "ff5b5dc2080090538bd88b155c54bd008b128b83fc020000",
+      "source_consumer": "AlphaSkins dialog language refresh",
+      "source_label": "OK",
+      "language_global": 12407900,
+      "source_resource_id": 58992
+    },
+    {
+      "control": "sColorDialogForm.sBitBtn2",
+      "kind": "caption",
+      "vmt_register": "",
+      "rva": 7598996,
+      "before_hex": "e8bba094ff",
+      "context_before_hex": "83fc020000e8cea094ff8b15cc4fbd008b128b8300030000",
+      "source_consumer": "AlphaSkins dialog language refresh",
+      "source_label": "Cancel",
+      "language_global": 12406732,
+      "source_resource_id": 58991
+    }
+  ]
+}

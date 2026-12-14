@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "upstream_version": "26.7.0.5580",
+  "localization_release": "R2.16",
+  "release_status": "stable",
+  "release_status_date": "2026-12-14",
+  "official_download_page": "https://mobaxterm.mobatek.net/download-home-edition.html",
+  "official_archive_url": "https://download.mobatek.net/2672026112783353/MobaXterm_Portable_v26.7.zip",
+  "upstream_license_url": "https://mobaxterm.mobatek.net/license.html",
+  "archive_sha256": "cbce2c663fc30fe3df9b5de3a40cd731f7c8c22c05a918f74f2a6347812faffe",
+  "files": {
+    "MobaXterm_Personal_26.7.exe": "e369cf998f0370a878396ca2d1aa1709b8203038f098c08aa3ed0c87fa1a48de",
+    "CygUtils64.plugin": "ed70d968ab73afdc6a98d4f6a4728784287376d70e546a45816529ed377af75a"
+  },
+  "localized_exe_sha256": "33526f6a1d47e7c416d9fcc5a5ac719cb0c4c67e6645dfedbc11596d60e54411",
+  "resource_display_locations": 2131,
+  "literal_display_locations": 83,
+  "terminal_menu_labels": 36,
+  "total_display_locations": 2338,
+  "main_output_name": "MobaXterm_Personal_26.7.exe",
+  "upstream_main_name": "MobaXterm_Personal_26.7.exe",
+  "visual_validation": {
+    "status": "pending",
+    "report": "docs/VALIDATION.md",
+    "scope": "Launcher detected the localized main window and loaded 36 labels with zero audit errors. Full visual regression pending."
+  },
+  "toolbar_caption_labels": 14,
+  "settings_combo_controls": 25,
+  "settings_combo_item_labels": 85,
+  "release_changes": [
+    "适配官方 26.7 Home 便携版，按新版结构仅附原始 CygUtils64.plugin，建议解压到新目录。",
+    "补译 OSC 52 剪贴板选项、Sixel 图像协议及相关说明，保留原有顺序和默认设置。",
+    "补译服务管理窗口和 NFS v3 共享目录、绑定地址及权限说明。",
+    "重新核对工具栏布局、设置与会话保存、连接提示、粘贴确认和软件包管理器的显示位置。"
+  ],
+  "release_validation_note": "57 项自动测试通过。已验证原包重建、汉化工具自检和主窗口启动，详见 [验证记录](https://github.com/451909626/mobaxterm-zh-cn/blob/v26.7/docs/VALIDATION.md)。",
+  "session_combo_controls": 35,
+  "session_combo_item_labels": 162,
+  "session_value_sites": 59,
+  "runtime_button_labels": 9,
+  "resource_form_count": 56,
+  "secondary_combo_controls": 15,
+  "secondary_combo_item_labels": 83,
+  "runtime_option_labels": 1,
+  "sidebar_menu_literals": 22,
+  "connection_prompt_rules": 64,
+  "connection_prompt_sites": 5,
+  "saved_session_limit_warning_literals": 1
+}

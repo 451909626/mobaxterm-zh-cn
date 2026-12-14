@@ -1,10 +1,12 @@
-"""Reviewed 26.6 toolbar caption display and stable layout lookup adapters.
+"""Reviewed toolbar caption display and stable layout lookup adapters.
 
 Only three guarded calls are redirected. English identifiers stay unchanged;
 unknown controls retain the native getter and setter. No runtime process access.
 """
 import struct
 import pefile
+
+from .native import UI_266, native_ui
 
 
 LABELS = {
@@ -15,30 +17,26 @@ LABELS = {
 }
 
 
-CALL_RVA = 0x565EE9
-
-
-SETTER_RVA = 0x8942C
-
-
-EXPECTED_CALL = bytes.fromhex("e83e35b2ff")
-
-
-GETTER_RVA = 0x893FC
-
-
+SETTER_RVA = UI_266.setter
+GETTER_RVA = UI_266.getter
 ASSIGN_RVA = 0x5170
 
+# Caption setter, argument provenance, and two layout getter calls.
+TOOLBAR_SITES = {
+    "26.6.0.5560": (0x565EE9, "8b8054010000508bd68b8328050000e8186ab2ff5a", (0x58258A, 0x5826CA)),
+    "26.7.0.5580": (0x55744D, "8b8054010000508bd68b8328050000e8dc54b3ff5a", (0x573CA2, 0x573DE2)),
+}
 
-LAYOUT_GETTER_CALLS = {0x58258A: bytes.fromhex("e86d6eb0ff"),
-                       0x5826CA: bytes.fromhex("e82d6db0ff")}
+
+def native_call(site, target):
+    return b"\xe8" + struct.pack("<i", target - site - 5)
 
 
 def align(n, unit):
     return (n + unit - 1) // unit * unit
 
 
-def assemble(rva, setter_rva):
+def assemble(rva, setter_rva, getter_rva=GETTER_RVA):
     code = bytearray()
     labels, fixups, strings = {}, [], []
     def emit(data): code.extend(data)
@@ -93,7 +91,7 @@ def assemble(rva, setter_rva):
         label(following)
     label("getter_fallback")
     emit(bytes.fromhex("8bc78bd65f5e5b599d"))
-    emit(b"\xe9" + struct.pack("<i", GETTER_RVA - (rva + len(code) + 5)))
+    emit(b"\xe9" + struct.pack("<i", getter_rva - (rva + len(code) + 5)))
     label("getter_key")
     emit(bytes.fromhex("8bc68bd35f5e5b599d"))
     emit(b"\xe9" + struct.pack("<i", ASSIGN_RVA - (rva + len(code) + 5)))
@@ -109,22 +107,24 @@ def assemble(rva, setter_rva):
     return bytes(code), executable_size, getter_entry
 
 
-def patch(data):
+def patch(data, version):
+    ui = native_ui(version)
+    setter_site, prefix, layout_sites = TOOLBAR_SITES[version]
     pe = pefile.PE(data=data)
     if pe.FILE_HEADER.Machine != 0x14C or pe.OPTIONAL_HEADER.Magic != 0x10B:
         raise ValueError("Only the reviewed 32-bit PE is accepted")
-    at = pe.get_offset_from_rva(CALL_RVA)
-    if data[at:at + 5] != EXPECTED_CALL:
+    at = pe.get_offset_from_rva(setter_site)
+    if data[at:at + 5] != native_call(setter_site, ui.setter):
         raise ValueError("The toolbar caption call does not match")
     # Guard the argument provenance: the source is the HelpKeyword field,
     # passed only to the caption setter in the toolbar-style refresh loop.
-    if data[at - 0x15:at] != bytes.fromhex("8b8054010000508bd68b8328050000e8186ab2ff5a"):
+    if data[at - 0x15:at] != bytes.fromhex(prefix):
         raise ValueError("The toolbar caption argument sequence does not match")
     last_header = pe.sections[-1].get_file_offset() + 40
     if last_header + 40 > min(s.PointerToRawData for s in pe.sections if s.SizeOfRawData):
         raise ValueError("No space for a separate, read-only code section")
     rva = align(max(s.VirtualAddress + max(s.Misc_VirtualSize, s.SizeOfRawData) for s in pe.sections), pe.OPTIONAL_HEADER.SectionAlignment)
-    payload, code_size, getter_entry = assemble(rva, SETTER_RVA)
+    payload, code_size, getter_entry = assemble(rva, ui.setter, ui.getter)
     raw_at = align(len(data), pe.OPTIONAL_HEADER.FileAlignment)
     raw_size = align(len(payload), pe.OPTIONAL_HEADER.FileAlignment)
     out = bytearray(data.ljust(raw_at, b"\0"))
@@ -134,9 +134,10 @@ def patch(data):
     struct.pack_into("<H", out, pe.FILE_HEADER.get_field_absolute_offset("NumberOfSections"), pe.FILE_HEADER.NumberOfSections + 1)
     struct.pack_into("<I", out, pe.OPTIONAL_HEADER.get_field_absolute_offset("SizeOfImage"), align(rva + len(payload), pe.OPTIONAL_HEADER.SectionAlignment))
     struct.pack_into("<I", out, pe.OPTIONAL_HEADER.get_field_absolute_offset("SizeOfCode"), pe.OPTIONAL_HEADER.SizeOfCode + raw_size)
-    out[at:at + 5] = b"\xe8" + struct.pack("<i", rva - (CALL_RVA + 5))
-    reviewed_changes = {CALL_RVA: out[at:at + 5]}
-    for call_rva, expected in LAYOUT_GETTER_CALLS.items():
+    out[at:at + 5] = b"\xe8" + struct.pack("<i", rva - (setter_site + 5))
+    reviewed_changes = {setter_site: out[at:at + 5]}
+    for call_rva in layout_sites:
+        expected = native_call(call_rva, ui.getter)
         where = pe.get_offset_from_rva(call_rva)
         if data[where:where + 5] != expected:
             raise ValueError("The reviewed layout caption getter does not match")
@@ -157,8 +158,8 @@ def patch(data):
                 expected[offset:offset + 5] = replacement
         if before.VirtualAddress != after.VirtualAddress or bytes(expected) != after.get_data():
             raise ValueError("Unexpected changes outside the caption call")
-    return bytes(out), {"call_rva": CALL_RVA, "setter_rva": SETTER_RVA, "stub_rva": rva,
+    return bytes(out), {"call_rva": setter_site, "setter_rva": ui.setter, "stub_rva": rva,
                         "stub_bytes": len(payload), "executable_bytes": code_size,
                         "translated_labels": len(LABELS), "changed_existing_code_bytes": 15,
-                        "layout_getter_calls": list(LAYOUT_GETTER_CALLS),
+                        "layout_getter_calls": list(layout_sites),
                         "section_flags": "execute/read; no write permission"}

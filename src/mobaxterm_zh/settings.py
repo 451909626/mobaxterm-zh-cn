@@ -1,4 +1,4 @@
-"""Reviewed settings labels and canonical-value adapters for 26.6.0.5560.
+"""Reviewed settings labels and canonical-value adapters.
 
 Most controls persist ItemIndex. Three lists persist their item strings: their
 six guarded load/save sites keep the upstream English values in configuration.
@@ -122,6 +122,11 @@ SITES = (
     ("home", "save", 0x50723C, "8b30ff560c", "ff92cc0000008bd08d8d10ffffff8b863c020000"),
     ("new_tab", "save", 0x507278, "8b30ff560c", "ff92cc0000008bd08d8d0cffffff8b863c020000"),
 )
+# Both builds have identical operations and argument bytes at different sites.
+SETTINGS_RVAS = {
+    "26.6.0.5560": tuple(site[2] for site in SITES),
+    "26.7.0.5580": (0x4F4F1C, 0x4F4F5F, 0x4F5230, 0x4F846F, 0x4F86C8, 0x4F8704),
+}
 CANONICAL = {"home": ("<Home>", "<Home (pinned)>", "<Terminal>"),
              "new_tab": ("<Home>", "<Terminal>"), "dpi": ("stretched", "auto")}
 ASSIGN_RVA = 0x5170
@@ -186,11 +191,15 @@ def assemble(rva):
     return bytes(code), executable_size, entries
 
 
-def patch(data):
+def patch(data, version):
+    if version not in SETTINGS_RVAS:
+        raise ValueError("Unreviewed settings build")
+    sites = [(name, mode, site, expected, context)
+             for (name, mode, _, expected, context), site in zip(SITES, SETTINGS_RVAS[version], strict=True)]
     pe = pefile.PE(data=data)
     if pe.FILE_HEADER.Machine != 0x14C or pe.OPTIONAL_HEADER.Magic != 0x10B:
         raise ValueError("Only the reviewed 32-bit PE is accepted")
-    for name, mode, call_rva, expected, prefix in SITES:
+    for name, mode, call_rva, expected, prefix in sites:
         at = pe.get_offset_from_rva(call_rva)
         before = bytes.fromhex(prefix)
         if data[at:at + 5] != bytes.fromhex(expected) or data[at - len(before):at] != before:
@@ -214,7 +223,7 @@ def patch(data):
     struct.pack_into("<I", out, pe.OPTIONAL_HEADER.get_field_absolute_offset("SizeOfCode"),
                      pe.OPTIONAL_HEADER.SizeOfCode + raw_size)
     changes = {}
-    for name, mode, call_rva, *_ in SITES:
+    for name, mode, call_rva, *_ in sites:
         at = pe.get_offset_from_rva(call_rva)
         replacement = b"\xe8" + struct.pack("<i", rva + entries[name + "_" + mode] - call_rva - 5)
         out[at:at + 5] = replacement

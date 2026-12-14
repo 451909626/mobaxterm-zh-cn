@@ -10,7 +10,7 @@ import struct
 import tempfile
 
 from .dfm import Reader, encode_text
-from .upstream import manifests, select_upstream
+from .upstream import manifests, plugin_names, select_upstream
 
 
 def digest(data):
@@ -71,6 +71,12 @@ def permitted(form, value, target):
     if (form == "TFORMCOLORSSELECTOR" and prop == "Hint"
             and re.fullmatch(r"Col\d+", component.rsplit(".", 1)[-1])):
         return False
+    if (form, component) == ("TFORMADVANCEDTERMSETTINGS", "FormAdvancedTermSettings.sGroupBox1.sComboBox1"):
+        # OSC 52 is a fixed, index-based list. Keep its default at Prompt.
+        if prop == "Text":
+            return (value["value"], target) == ("Prompt", "询问")
+        if prop == "Items.Strings[]":
+            return (value["value"], target) in {("Disable", "禁用"), ("Prompt", "询问"), ("Enable", "启用")}
     if prop in ("Text", "Items.Strings[]"):
         from .session_options import LABELS, permitted as permitted_session_option
         if (form, component) in LABELS:
@@ -211,10 +217,8 @@ def build_local_ui(repo, output, source_zip=None, source_dir=None):
         data = bytearray(candidate.read_bytes())
     toolbar_report = None
     if version.get("toolbar_caption_labels", 0):
-        if version["upstream_version"] != "26.6.0.5560":
-            raise ValueError("No reviewed toolbar display adapter for this version")
         from .toolbar import patch as patch_toolbar
-        data, toolbar_report = patch_toolbar(bytes(data))
+        data, toolbar_report = patch_toolbar(bytes(data), version["upstream_version"])
         data = bytearray(data)
         if toolbar_report["translated_labels"] != version["toolbar_caption_labels"]:
             raise ValueError("Toolbar label count differs from the reviewed version")
@@ -228,12 +232,10 @@ def build_local_ui(repo, output, source_zip=None, source_dir=None):
             expected_code[old_offset:old_offset + 5] = data[new_offset:new_offset + 5]
     settings_report = None
     if version.get("settings_combo_controls", 0):
-        if version["upstream_version"] != "26.6.0.5560":
-            raise ValueError("No reviewed settings value adapter for this version")
         from .settings import COMBO_LABELS, patch as patch_settings
         if len(COMBO_LABELS) != version["settings_combo_controls"]:
             raise ValueError("Settings control count differs from the reviewed version")
-        data, settings_report = patch_settings(bytes(data))
+        data, settings_report = patch_settings(bytes(data), version["upstream_version"])
         data = bytearray(data)
         expected_code = bytearray(expected_code)
         hook_pe = pefile.PE(data=bytes(data))
@@ -243,13 +245,12 @@ def build_local_ui(repo, output, source_zip=None, source_dir=None):
             expected_code[old_offset:old_offset + 5] = data[new_offset:new_offset + 5]
     session_report = None
     if version.get("session_combo_controls", 0):
-        if version["upstream_version"] != "26.6.0.5560":
-            raise ValueError("No reviewed session option adapter for this version")
         from .session_options import LABELS, patch as patch_session_options
         if len(LABELS) != version["session_combo_controls"] + version.get("secondary_combo_controls", 0):
             raise ValueError("Session option control count differs from the reviewed version")
         session_spec = json.loads((Path(repo) / "patches" / version["upstream_version"] / "session-values.json").read_text(encoding="utf-8"))
-        if session_spec["source_sha256"] != version["files"][version["upstream_main_name"]]:
+        if (session_spec["upstream_version"] != version["upstream_version"]
+                or session_spec["source_sha256"] != version["files"][version["upstream_main_name"]]):
             raise ValueError("Session value recipe belongs to a different source executable")
         if len(session_spec["sites"]) != version["session_value_sites"]:
             raise ValueError("Session value call count differs from the reviewed version")
@@ -263,14 +264,13 @@ def build_local_ui(repo, output, source_zip=None, source_dir=None):
             expected_code[old_offset:old_offset + 5] = data[new_offset:new_offset + 5]
     prompt_report = None
     if version.get("connection_prompt_rules", 0):
-        if version["upstream_version"] != "26.6.0.5560":
-            raise ValueError("No reviewed connection prompt adapter for this version")
         from .prompts import patch as patch_prompts
         folder = Path(repo) / "patches" / version["upstream_version"]
         catalog = json.loads((folder / "connection-prompts.json").read_text(encoding="utf-8"))
         prompt_spec = json.loads((folder / "prompt-sites.json").read_text(encoding="utf-8"))
         source_hash = version["files"][version["upstream_main_name"]]
-        if catalog["source_sha256"] != source_hash or prompt_spec["source_sha256"] != source_hash:
+        if any(row["upstream_version"] != version["upstream_version"] or row["source_sha256"] != source_hash
+               for row in (catalog, prompt_spec)):
             raise ValueError("Connection prompt recipe belongs to a different source executable")
         if len(catalog["rules"]) != version["connection_prompt_rules"] or len(prompt_spec["sites"]) != version["connection_prompt_sites"]:
             raise ValueError("Connection prompt scope differs from the reviewed version")
@@ -308,7 +308,7 @@ def build_local_ui(repo, output, source_zip=None, source_dir=None):
     output.mkdir(parents=True, exist_ok=True)
     destination = output / version["main_output_name"]
     destination.write_bytes(data)
-    for name in ("CygUtils.plugin", "CygUtils64.plugin"):
+    for name in plugin_names(version):
         (output / name).write_bytes(files[name])
     (output / "MobaXterm.ini").write_bytes(b"[Misc]\r\n")
     return {"release": version["localization_release"], "upstream_version": version["upstream_version"],

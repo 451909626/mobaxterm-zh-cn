@@ -8,13 +8,14 @@ import struct
 
 import pefile
 
+from .native import UI_266, native_ui
 from .toolbar import align
 
-GETTER_RVA = 0x893FC
-SETTER_RVA = 0x8942C
+GETTER_RVA = UI_266.getter
+SETTER_RVA = UI_266.setter
 NEW_STRING_RVA = 0x519C
 CLEAR_STRING_RVA = 0x50D8
-LABEL_HELPER_RVA = 0x64D1A8
+LABEL_HELPER_RVA = UI_266.input_label
 MAX_INPUT = 1024 * 1024
 GROUPS = ("title", "body", "store", "button")
 FORM_FIELDS = {
@@ -139,6 +140,7 @@ class Assembler:
 
 
 def assemble(rva, catalog, sites):
+    ui = native_ui(catalog["upstream_version"])
     a, renderers, entries = Assembler(rva), {}, {}
     local = 192
     for group in GROUPS:
@@ -278,14 +280,14 @@ def assemble(rva, catalog, sites):
             a.load("eax", size + 28)
             a.load("edx", size + 20)
             restore_flags(size)
-            a.native(b"\xe8", LABEL_HELPER_RVA)
+            a.native(b"\xe8", ui.input_label)
             capture_return(size)
             a.lea("eax", 0)
             a.native(b"\xe8", CLEAR_STRING_RVA)
             a.emit("83c450619dc3")
             a.mark("input_unchanged")
             a.emit("83c450619d")
-            a.native(b"\xe9", LABEL_HELPER_RVA)
+            a.native(b"\xe9", ui.input_label)
             continue
         if kind not in FORM_FIELDS:
             raise ValueError("Unknown prompt form")
@@ -303,7 +305,7 @@ def assemble(rva, catalog, sites):
             if field:
                 a.emit(b"\x8b\x80" + struct.pack("<I", field))
             a.lea("edx", slot)
-            a.native(b"\xe8", GETTER_RVA)
+            a.native(b"\xe8", ui.getter)
             a.load("edx", slot)
             a.native(b"\xe8", rva + renderers[group])
             a.save("eax", slot + 4)
@@ -313,7 +315,7 @@ def assemble(rva, catalog, sites):
             a.load("eax", 0)
             if field:
                 a.emit(b"\x8b\x80" + struct.pack("<I", field))
-            a.native(b"\xe8", SETTER_RVA)
+            a.native(b"\xe8", ui.setter)
             a.mark(kind + "_field_" + str(index))
         a.load("eax", size + 28)
         a.load("edx", size + 20)
@@ -330,7 +332,7 @@ def assemble(rva, catalog, sites):
             a.load("eax", 0)
             if field:
                 a.emit(b"\x8b\x80" + struct.pack("<I", field))
-            a.native(b"\xe8", SETTER_RVA)
+            a.native(b"\xe8", ui.setter)
             a.mark(kind + "_restore_" + str(index))
             for clear in (slot, slot + 4):
                 a.lea("eax", clear)
@@ -342,7 +344,8 @@ def assemble(rva, catalog, sites):
 
 def patch(data, catalog, recipe):
     pe = pefile.PE(data=data)
-    if catalog["upstream_version"] != "26.6.0.5560" or recipe["upstream_version"] != catalog["upstream_version"] or pe.FILE_HEADER.Machine != 0x14C:
+    ui = native_ui(catalog["upstream_version"])
+    if recipe["upstream_version"] != catalog["upstream_version"] or pe.FILE_HEADER.Machine != 0x14C:
         raise ValueError("No reviewed connection prompt adapter for this executable")
     sites, seen = recipe["sites"], set()
     for site in sites:
@@ -351,7 +354,7 @@ def patch(data, catalog, recipe):
         if site["rva"] in seen or data[at:at + len(before)] != before or data[at - len(context):at] != context:
             raise ValueError("Connection prompt call or argument provenance differs")
         seen.add(site["rva"])
-        expected = (b"\xe8" + struct.pack("<i", LABEL_HELPER_RVA - site["rva"] - 5)
+        expected = (b"\xe8" + struct.pack("<i", ui.input_label - site["rva"] - 5)
                     if site["kind"] == "input_label" else bytes.fromhex("8b10ff92ec000000"))
         if before != expected or site["kind"] not in (*FORM_FIELDS, "input_label"):
             raise ValueError("Unreviewed connection prompt entry")

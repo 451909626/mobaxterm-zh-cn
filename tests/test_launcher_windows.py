@@ -29,10 +29,11 @@ class LauncherSelectionTests(unittest.TestCase):
         cls.temporary = tempfile.TemporaryDirectory(prefix="moba-launcher-test-")
         cls.addClassCleanup(cls.temporary.cleanup)
         cls.root = Path(cls.temporary.name)
-        cls.launcher = build_launcher(REPO, cls.root / "compiled")
+        cls.launcher = build_launcher(REPO, cls.root / "compiled", localization_release="R2.16")
         cls.fixtures = {}
         for version, product in [("26.4.0.1", "MobaXterm"), ("26.5.0.5542", "MobaXterm"),
-                                 ("26.6.0.5560", "MobaXterm"), ("27.0.0.1", "MobaXterm"),
+                                 ("26.6.0.5560", "MobaXterm"), ("26.7.0.5580", "MobaXterm"),
+                                 ("27.0.0.1", "MobaXterm"),
                                  ("27.0.0.2", "Other product")]:
             source = cls.root / (version + ".cs")
             source.write_text('using System.IO; using System.Reflection;\n'
@@ -66,13 +67,14 @@ class LauncherSelectionTests(unittest.TestCase):
         return report
 
     def test_auto_detection_accepts_minimum_current_and_future_metadata(self):
-        for version in ("26.5.0.5542", "26.6.0.5560", "27.0.0.1"):
+        for version in ("26.5.0.5542", "26.6.0.5560", "26.7.0.5580", "27.0.0.1"):
             with self.subTest(version=version):
                 name = self.supply(version)
                 report = self.inspect()
                 self.assertTrue(report["ok"])
                 self.assertEqual(report["detected_version"], version)
                 self.assertEqual(report["selection"], "auto")
+                self.assertEqual(report["release"], "R2.16")
                 (self.directory / name).unlink()
 
     def test_ambiguous_programs_require_an_explicit_choice(self):

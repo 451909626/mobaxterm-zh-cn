@@ -2,7 +2,7 @@
 
 | 项目 | 用途 | 许可/来源 |
 |---|---|---|
-| MobaXterm Home Edition 26.5、26.6 | 官方原包为构建输入，Release 便携包内为修改后的非官方副本 | [Mobatek 官方许可](https://mobaxterm.mobatek.net/license.html)；不适用本项目 MIT |
+| MobaXterm Home Edition 26.5、26.6、26.7 | 官方原包为构建输入，Release 便携包内为修改后的非官方副本 | [Mobatek 官方许可](https://mobaxterm.mobatek.net/license.html)；不适用本项目 MIT |
 | CygUtils / CygUtils64 | 官方便携包中的插件，Release 便携包保留原始字节 | 保留其各自上游条款；Git 源码仓库不纳入这些二进制文件 |
 | pefile 2024.8.26 | 本地读取和验证 PE 结构 | MIT；通过 pip 安装，[上游项目](https://github.com/erocarrera/pefile) |
 | .NET Framework / Windows API | 编译与运行独立菜单启动器 | 使用操作系统环境提供的组件，本仓库不打包这些组件 |

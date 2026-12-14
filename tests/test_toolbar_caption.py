@@ -6,17 +6,18 @@ import unittest
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
-from mobaxterm_zh.toolbar import (LABELS, SETTER_RVA, GETTER_RVA, ASSIGN_RVA, assemble)
+from mobaxterm_zh.toolbar import LABELS, ASSIGN_RVA, assemble
+from mobaxterm_zh.native import BUILDS
 
 
-def emulate():
+def emulate(ui):
     from unicorn import Uc, UC_ARCH_X86, UC_MODE_32, UC_HOOK_CODE
     from unicorn.x86_const import UC_X86_REG_EAX, UC_X86_REG_EBX, UC_X86_REG_ECX, UC_X86_REG_EDX, UC_X86_REG_ESI, UC_X86_REG_EDI, UC_X86_REG_EBP, UC_X86_REG_ESP, UC_X86_REG_EFLAGS
     cases = list(LABELS) + ["Unknown custom button", "Session-extra", "session", "Games ", "", None]
     checked = 0
     for base in (0x400000, 0x1400000):
-        rva, setter = 0x900000, SETTER_RVA
-        payload, _, getter_entry = assemble(rva, setter)
+        rva, setter = 0x900000, ui.setter
+        payload, _, getter_entry = assemble(rva, setter, ui.getter)
         for text in cases:
             uc = Uc(UC_ARCH_X86, UC_MODE_32)
             uc.mem_map(base + rva, 0x2000)
@@ -58,7 +59,7 @@ def emulate():
             uc = Uc(UC_ARCH_X86, UC_MODE_32)
             uc.mem_map(base + rva, 0x2000)
             uc.mem_write(base + rva, payload)
-            for target in (GETTER_RVA, ASSIGN_RVA):
+            for target in (ui.getter, ASSIGN_RVA):
                 uc.mem_map(base + (target & ~0xFFF), 0x1000)
             uc.mem_map(0x3000000, 0x10000)
             uc.mem_map(0x4000000, 0x10000)
@@ -77,7 +78,7 @@ def emulate():
             uc.reg_write(UC_X86_REG_EDX, destination)
             reached = []
             def stop_at_getter(instance, address, size, user):
-                if address in (base + GETTER_RVA, base + ASSIGN_RVA):
+                if address in (base + ui.getter, base + ASSIGN_RVA):
                     reached.append(address)
                     instance.emu_stop()
             uc.hook_add(UC_HOOK_CODE, stop_at_getter)
@@ -88,7 +89,7 @@ def emulate():
             if text in LABELS:
                 if reached != [base + ASSIGN_RVA] or uc.reg_read(UC_X86_REG_EAX) != destination or uc.reg_read(UC_X86_REG_EDX) != pointer:
                     raise AssertionError("The layout did not receive the original English identifier")
-            elif reached != [base + GETTER_RVA] or uc.reg_read(UC_X86_REG_EAX) != control or uc.reg_read(UC_X86_REG_EDX) != destination:
+            elif reached != [base + ui.getter] or uc.reg_read(UC_X86_REG_EAX) != control or uc.reg_read(UC_X86_REG_EDX) != destination:
                 raise AssertionError("The custom caption getter was not preserved")
             if bytes(uc.mem_read(control + 0x154, 4)) != struct.pack("<I", pointer):
                 raise AssertionError("The control identifier field was changed")
@@ -98,7 +99,9 @@ def emulate():
 
 class ToolbarCaptionTests(unittest.TestCase):
     def test_display_and_layout_keep_registers_stack_flags_and_english_keys(self):
-        self.assertEqual(emulate(), 80)
+        for version, ui in BUILDS.items():
+            with self.subTest(version=version):
+                self.assertEqual(emulate(ui), 80)
 
 
 if __name__ == "__main__":

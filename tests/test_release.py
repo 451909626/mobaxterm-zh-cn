@@ -25,6 +25,7 @@ spec.loader.exec_module(publisher)
 class ReleaseArchiveTests(unittest.TestCase):
     def test_tags_follow_official_versions_and_reject_shell_characters(self):
         self.assertEqual(parse_tag("v26.6"), "26.6")
+        self.assertEqual(upstream_for_tag(REPO, "v26.7"), "26.7.0.5580")
         for tag in ("v2.6.0", "moba-26.6-zh-v2.6.0", "v26.6;command"):
             with self.assertRaises(ValueError):
                 parse_tag(tag)
@@ -75,6 +76,15 @@ class ReleaseArchiveTests(unittest.TestCase):
                 write({**core, name: b"changed"})
                 with self.assertRaisesRegex(ValueError, "SHA-256 mismatch"):
                     audit_portable_archive(archive, spec, sha(core[LAUNCHER_NAME]))
+
+            # 26.7 omits the legacy plugin. Never silently package a stale copy.
+            del spec["files"]["CygUtils.plugin"]
+            write(core)
+            with self.assertRaisesRegex(ValueError, "official root files"):
+                audit_portable_archive(archive, spec, sha(core[LAUNCHER_NAME]))
+            del core["CygUtils.plugin"]
+            write(core)
+            self.assertEqual(audit_portable_archive(archive, spec, sha(core[LAUNCHER_NAME]))["files"], 7)
 
     def test_cached_download_is_verified_and_never_overwritten(self):
         original = b"synthetic-official-archive"

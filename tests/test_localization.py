@@ -15,18 +15,18 @@ from mobaxterm_zh.profiles import migrate
 
 class ManifestTests(unittest.TestCase):
     def test_reviewed_scope_and_fixed_size_literals(self):
-        for version, count in [("26.5.0.5542", 1594), ("26.6.0.5560", 2040)]:
+        for version, count in [("26.5.0.5542", 1594), ("26.6.0.5560", 2040), ("26.7.0.5580", 2131)]:
             with self.subTest(version=version):
                 self.check_manifest(version, count)
 
     def check_manifest(self, name, count):
         version, forms, literals = load_spec(REPO, name)
         self.assertEqual(version["upstream_version"], name)
-        self.assertEqual(len(forms["forms"]), 56 if name == "26.6.0.5560" else 45)
+        self.assertEqual(len(forms["forms"]), 56 if name != "26.5.0.5542" else 45)
         changes = [item for form in forms["forms"] for item in form["patches"]]
         self.assertEqual(sum(isinstance(item["target"], str) for item in changes), count)
         self.assertEqual(sum(type(item["target"]) is int for item in changes), 1)
-        self.assertEqual(len(literals["literals"]), 83 if name == "26.6.0.5560" else 21)
+        self.assertEqual(len(literals["literals"]), 83 if name != "26.5.0.5542" else 21)
         self.assertEqual(version["literal_display_locations"], len(literals["literals"]))
         self.assertEqual(version["total_display_locations"], count + len(literals["literals"]) + 36
                          + version.get("toolbar_caption_labels", 0) + version.get("runtime_button_labels", 0)
@@ -118,7 +118,7 @@ class ManifestTests(unittest.TestCase):
     def test_close_confirmation_keeps_line_breaks_and_dynamic_session_suffix(self):
         body = "One or more sessions are currently running.\rDo you want to close the following tab(s) anyway?\r\rTerminal "
         expected = {"Terminal ": "终端 ", body: "仍有会话正在运行。\r仍要关闭以下标签页吗？\r\r终端 "}
-        for name in ("26.5.0.5542", "26.6.0.5560"):
+        for name in registry(REPO)["versions"]:
             with self.subTest(version=name):
                 _, _, spec = load_spec(REPO, name)
                 entries = [item for item in spec["literals"] if item.get("purpose") == "session_close_confirmation"]
@@ -135,7 +135,7 @@ class ManifestTests(unittest.TestCase):
                 self.assertNotIn("AlwaysWarnOnClose", {item["english"] for item in spec["literals"]})
 
     def test_close_confirmation_yes_has_a_scoped_runtime_caption_patch(self):
-        for name in ("26.5.0.5542", "26.6.0.5560"):
+        for name in registry(REPO)["versions"]:
             with self.subTest(version=name):
                 _, forms, spec = load_spec(REPO, name)
                 entries = [item for item in spec["literals"] if item.get("purpose") == "session_close_confirmation_button"]
@@ -145,7 +145,7 @@ class ManifestTests(unittest.TestCase):
                 self.assertEqual(len(item["references"]), 1)
                 self.assertEqual(bytes.fromhex(item["before_hex"]), struct.pack("<I", 3) + b"Yes\0")
                 allowed_dialogs = ["session_close_confirmation_button"]
-                if name == "26.6.0.5560":
+                if name != "26.5.0.5542":
                     allowed_dialogs.append("mobapt_display")
                 self.assertCountEqual([p["purpose"] for p in spec["literals"] if p["english"] == "Yes"], allowed_dialogs)
                 form = next(f for f in forms["forms"] if f["name"] == "TFORMTERMCONFIRMCLOSE")
@@ -154,6 +154,22 @@ class ManifestTests(unittest.TestCase):
                 self.assertEqual(captions["sSpeedButton2"], "否")
                 # The click handler uses OK as its alternate-mode marker.
                 self.assertFalse({"AlwaysWarnOnClose", "OK"} & {p["english"] for p in spec["literals"]})
+
+    def test_267_terminal_and_service_controls(self):
+        _, forms, _ = load_spec(REPO, "26.7.0.5580")
+        by_name = {f["name"]: f["patches"] for f in forms["forms"]}
+        terminal = by_name["TFORMADVANCEDTERMSETTINGS"]
+        osc = "FormAdvancedTermSettings.sGroupBox1.sComboBox1"
+        items = [p["target"] for p in terminal if p["component"] == osc and p["property"] == "Items.Strings[]"]
+        self.assertEqual(items, ["禁用", "询问", "启用"])
+        self.assertEqual([p["target"] for p in terminal if p["component"] == osc and p["property"] == "Text"], ["询问"])
+        self.assertIn("启用 Sixel 图像协议", {p["target"] for p in terminal})
+        value = {"component": osc, "property": "Text", "value": "Prompt", "type": 6}
+        self.assertFalse(permitted("TFORMADVANCEDTERMSETTINGS", value, "启用"))
+        self.assertFalse(any(p["property"] == "ItemIndex" for p in terminal))
+        services = by_name["TFORMSERVICES"]
+        self.assertTrue(all(p["property"].endswith("Caption") for p in services))
+        self.assertTrue({"绑定地址：", "共享目录："} <= {p["target"] for p in services})
 
     def test_protected_functional_properties(self):
         value = {"component": "Form.Component", "property": "OnClick", "type": 7, "value": "Handler"}
@@ -181,7 +197,7 @@ class ManifestTests(unittest.TestCase):
                 value = {"component": "FormXterm.sPanel4." + name,
                          "property": "HelpKeyword", "type": 6, "value": key}
                 self.assertFalse(permitted("TFORMXTERM", value, "中文"))
-        for name in ("26.5.0.5542", "26.6.0.5560"):
+        for name in registry(REPO)["versions"]:
             _, forms, _ = load_spec(REPO, name)
             self.assertFalse([patch for form in forms["forms"] for patch in form["patches"]
                               if patch["property"] == "HelpKeyword"])

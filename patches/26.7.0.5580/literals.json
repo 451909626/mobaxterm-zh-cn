@@ -1,0 +1,948 @@
+{
+  "schema": 1,
+  "encoding": "GBK / CP936",
+  "literals": [
+    {
+      "offset": 5160972,
+      "english": "shared folder",
+      "chinese": "共享文件夹",
+      "before_hex": "0d00000073686172656420666f6c64657200",
+      "after_hex": "0a000000b9b2cfedcec4bcfebcd000000000",
+      "references": [
+        5160878
+      ],
+      "purpose": "shared_session_runtime_option"
+    },
+    {
+      "offset": 5705820,
+      "english": "User sessions",
+      "chinese": "用户会话",
+      "references": [
+        5700040,
+        5700286
+      ],
+      "before_hex": "0d000000557365722073657373696f6e7300",
+      "after_hex": "08000000d3c3bba7bbe1bbb0000000000000"
+    },
+    {
+      "offset": 5799084,
+      "english": "  UNREGISTERED VERSION",
+      "chinese": "  未注册版本",
+      "before_hex": "160000002020554e524547495354455245442056455253494f4e00",
+      "after_hex": "0c0000002020ceb4d7a2b2e1b0e6b1be0000000000000000000000",
+      "references": [
+        5790974
+      ]
+    },
+    {
+      "offset": 5799116,
+      "english": "  -  Please support MobaXterm by subscribing to the professional edition here:  ",
+      "chinese": "  -  欢迎订阅专业版以支持 MobaXterm：  ",
+      "before_hex": "5000000020202d2020506c6561736520737570706f7274204d6f6261587465726d206279207375627363726962696e6720746f207468652070726f66657373696f6e616c2065646974696f6e20686572653a202000",
+      "after_hex": "2700000020202d2020bbb6d3adb6a9d4c4d7a8d2b5b0e6d2d4d6a7b3d6204d6f6261587465726da3ba2020000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "references": [
+        5790993
+      ]
+    },
+    {
+      "offset": 5799564,
+      "english": "User sessions",
+      "chinese": "用户会话",
+      "references": [
+        5791902
+      ],
+      "before_hex": "0d000000557365722073657373696f6e7300",
+      "after_hex": "08000000d3c3bba7bbe1bbb0000000000000"
+    },
+    {
+      "offset": 5826672,
+      "english": "You must restart MobaXterm in order to apply the modifications.\rDo you want to do it now?",
+      "chinese": "需要重启 MobaXterm 才能应用更改。\r是否立即重启？",
+      "before_hex": "596f75206d7573742072657374617274204d6f6261587465726d20696e206f7264657220746f206170706c7920746865206d6f64696669636174696f6e732e0d446f20796f752077616e7420746f20646f206974206e6f773f00",
+      "after_hex": "d0e8d2aad6d8c6f4204d6f6261587465726d20b2c5c4dcd3a6d3c3b8fcb8c4a1a30dcac7b7f1c1a2bcb4d6d8c6f4a3bf000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "references": [
+        5823726
+      ],
+      "purpose": "settings_saved_notice",
+      "storage": "pansichar"
+    },
+    {
+      "offset": 5827008,
+      "english": "Your new terminal settings will be applied to every new terminal you start.",
+      "chinese": "新的终端设置将在此后新建的每个终端中生效。",
+      "before_hex": "596f7572206e6577207465726d696e616c2073657474696e67732077696c6c206265206170706c69656420746f206576657279206e6577207465726d696e616c20796f752073746172742e00",
+      "after_hex": "d0c2b5c4d6d5b6cbc9e8d6c3bdabd4dab4cbbaf3d0c2bda8b5c4c3bfb8f6d6d5b6cbd6d0c9fad0a7a1a300000000000000000000000000000000000000000000000000000000000000000000",
+      "references": [
+        5824249
+      ],
+      "purpose": "settings_saved_notice",
+      "storage": "pansichar"
+    },
+    {
+      "offset": 5827084,
+      "english": "In order to apply your new X11 settings, you have to restart the X11 server.\rDo you want to do it now?",
+      "chinese": "需要重启 X11 服务器才能应用新的 X11 设置。\r是否立即重启？",
+      "before_hex": "496e206f7264657220746f206170706c7920796f7572206e6577205831312073657474696e67732c20796f75206861766520746f20726573746172742074686520583131207365727665722e0d446f20796f752077616e7420746f20646f206974206e6f773f00",
+      "after_hex": "d0e8d2aad6d8c6f42058313120b7fecef1c6f7b2c5c4dcd3a6d3c3d0c2b5c42058313120c9e8d6c3a1a30dcac7b7f1c1a2bcb4d6d8c6f4a3bf00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "references": [
+        5824296
+      ],
+      "purpose": "settings_saved_notice",
+      "storage": "pansichar"
+    },
+    {
+      "offset": 5839112,
+      "english": "Yes",
+      "chinese": "是",
+      "before_hex": "0300000059657300",
+      "after_hex": "02000000cac70000",
+      "references": [
+        5834432
+      ],
+      "purpose": "session_close_confirmation_button"
+    },
+    {
+      "offset": 5839124,
+      "english": "Terminal ",
+      "chinese": "终端 ",
+      "before_hex": "090000005465726d696e616c2000",
+      "after_hex": "05000000d6d5b6cb200000000000",
+      "references": [
+        5834537
+      ],
+      "purpose": "session_close_confirmation"
+    },
+    {
+      "offset": 5839156,
+      "english": "One or more sessions are currently running.\rDo you want to close the following tab(s) anyway?\r\rTerminal ",
+      "chinese": "仍有会话正在运行。\r仍要关闭以下标签页吗？\r\r终端 ",
+      "before_hex": "680000004f6e65206f72206d6f72652073657373696f6e73206172652063757272656e746c792072756e6e696e672e0d446f20796f752077616e7420746f20636c6f73652074686520666f6c6c6f77696e672074616228732920616e797761793f0d0d5465726d696e616c2000",
+      "after_hex": "30000000c8d4d3d0bbe1bbb0d5fdd4dad4cbd0d0a1a30dc8d4d2aab9d8b1d5d2d4cfc2b1eac7a9d2b3c2f0a3bf0d0dd6d5b6cb20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "references": [
+        5834809
+      ],
+      "purpose": "session_close_confirmation"
+    },
+    {
+      "offset": 5880064,
+      "english": "User sessions",
+      "chinese": "用户会话",
+      "references": [
+        5872674,
+        5872705
+      ],
+      "before_hex": "0d000000557365722073657373696f6e7300",
+      "after_hex": "08000000d3c3bba7bbe1bbb0000000000000"
+    },
+    {
+      "offset": 5890400,
+      "english": "User sessions",
+      "chinese": "用户会话",
+      "references": [
+        5890243,
+        11660036
+      ],
+      "before_hex": "0d000000557365722073657373696f6e7300",
+      "after_hex": "08000000d3c3bba7bbe1bbb0000000000000"
+    },
+    {
+      "offset": 5891004,
+      "english": "User sessions",
+      "chinese": "用户会话",
+      "references": [
+        5890783,
+        5890811
+      ],
+      "before_hex": "0d000000557365722073657373696f6e7300",
+      "after_hex": "08000000d3c3bba7bbe1bbb0000000000000"
+    },
+    {
+      "offset": 6030488,
+      "english": "New session...",
+      "chinese": "新建会话...",
+      "references": [
+        6030155
+      ],
+      "before_hex": "0e0000004e65772073657373696f6e2e2e2e00",
+      "after_hex": "0b000000d0c2bda8bbe1bbb02e2e2e00000000"
+    },
+    {
+      "offset": 6030512,
+      "english": "Help",
+      "chinese": "帮助",
+      "references": [
+        6030220
+      ],
+      "before_hex": "0400000048656c7000",
+      "after_hex": "04000000b0efd6fa00"
+    },
+    {
+      "offset": 6171688,
+      "english": " days",
+      "chinese": " 天",
+      "before_hex": "05000000206461797300",
+      "after_hex": "0300000020ccec000000",
+      "references": [
+        6167777
+      ]
+    },
+    {
+      "offset": 6171704,
+      "english": " hours",
+      "chinese": " 小时",
+      "before_hex": "0600000020686f75727300",
+      "after_hex": "0500000020d0a1cab10000",
+      "references": [
+        6167880
+      ]
+    },
+    {
+      "offset": 6171720,
+      "english": " min",
+      "chinese": " 分",
+      "before_hex": "04000000206d696e00",
+      "after_hex": "0300000020b7d60000",
+      "references": [
+        6167980
+      ]
+    },
+    {
+      "offset": 6171736,
+      "english": " sec",
+      "chinese": " 秒",
+      "before_hex": "040000002073656300",
+      "after_hex": "0300000020c3eb0000",
+      "references": [
+        6168041
+      ]
+    },
+    {
+      "offset": 6303932,
+      "english": "New session...",
+      "chinese": "新建会话...",
+      "references": [
+        6303413
+      ],
+      "before_hex": "0e0000004e65772073657373696f6e2e2e2e00",
+      "after_hex": "0b000000d0c2bda8bbe1bbb02e2e2e00000000"
+    },
+    {
+      "offset": 6303956,
+      "english": "Help",
+      "chinese": "帮助",
+      "references": [
+        6303478
+      ],
+      "before_hex": "0400000048656c7000",
+      "after_hex": "04000000b0efd6fa00"
+    },
+    {
+      "offset": 6308736,
+      "english": "Start local terminal",
+      "chinese": "启动本地终端",
+      "references": [
+        6306919
+      ],
+      "before_hex": "140000005374617274206c6f63616c207465726d696e616c00",
+      "after_hex": "0c000000c6f4b6afb1beb5d8d6d5b6cb000000000000000000"
+    },
+    {
+      "offset": 6308768,
+      "english": "New session",
+      "chinese": "新建会话",
+      "references": [
+        6306956,
+        6307480
+      ],
+      "before_hex": "0b0000004e65772073657373696f6e00",
+      "after_hex": "08000000d0c2bda8bbe1bbb000000000"
+    },
+    {
+      "offset": 6308884,
+      "english": "Recover previous sessions",
+      "chinese": "恢复上次会话",
+      "references": [
+        6307411
+      ],
+      "before_hex": "190000005265636f7665722070726576696f75732073657373696f6e7300",
+      "after_hex": "0c000000bbd6b8b4c9cfb4cebbe1bbb00000000000000000000000000000"
+    },
+    {
+      "offset": 5998500,
+      "english": "Delete sessions",
+      "chinese": "删除所选会话",
+      "before_hex": "0f00000044656c6574652073657373696f6e7300",
+      "after_hex": "0c000000c9beb3fdcbf9d1a1bbe1bbb000000000",
+      "references": [
+        5996101
+      ],
+      "purpose": "sidebar_session_context_menu",
+      "consumer_method": "TreeSessionsContextPopup"
+    },
+    {
+      "offset": 5998524,
+      "english": "Execute these ",
+      "chinese": "执行所选 ",
+      "before_hex": "0e000000457865637574652074686573652000",
+      "after_hex": "09000000d6b4d0d0cbf9d1a120000000000000",
+      "references": [
+        5996111
+      ],
+      "purpose": "sidebar_session_context_menu",
+      "consumer_method": "TreeSessionsContextPopup"
+    },
+    {
+      "offset": 5998548,
+      "english": " sessions",
+      "chinese": " 个会话",
+      "before_hex": "090000002073657373696f6e7300",
+      "after_hex": "0700000020b8f6bbe1bbb0000000",
+      "references": [
+        5996142
+      ],
+      "purpose": "sidebar_session_context_menu",
+      "consumer_method": "TreeSessionsContextPopup"
+    },
+    {
+      "offset": 5998568,
+      "english": "Paste settings from \"",
+      "chinese": "粘贴来自“",
+      "before_hex": "1500000050617374652073657474696e67732066726f6d202200",
+      "after_hex": "0a000000d5b3ccf9c0b4d7d4a1b0000000000000000000000000",
+      "references": [
+        5996213,
+        5997218,
+        5997415,
+        5997931,
+        5998249
+      ],
+      "purpose": "sidebar_session_context_menu",
+      "consumer_method": "TreeSessionsContextPopup"
+    },
+    {
+      "offset": 5998600,
+      "english": "\" session",
+      "chinese": "”的设置",
+      "before_hex": "09000000222073657373696f6e00",
+      "after_hex": "08000000a1b1b5c4c9e8d6c30000",
+      "references": [
+        5996224,
+        5997229,
+        5997426,
+        5997942,
+        5998260
+      ],
+      "purpose": "sidebar_session_context_menu",
+      "consumer_method": "TreeSessionsContextPopup"
+    },
+    {
+      "offset": 5998620,
+      "english": "Import sessions from file",
+      "chinese": "从文件导入会话",
+      "before_hex": "19000000496d706f72742073657373696f6e732066726f6d2066696c6500",
+      "after_hex": "0e000000b4d3cec4bcfeb5bcc8ebbbe1bbb0000000000000000000000000",
+      "references": [
+        5996354
+      ],
+      "purpose": "sidebar_session_context_menu",
+      "consumer_method": "TreeSessionsContextPopup"
+    },
+    {
+      "offset": 5998656,
+      "english": "Export all sessions to file",
+      "chinese": "将所有会话导出到文件",
+      "before_hex": "1b0000004578706f727420616c6c2073657373696f6e7320746f2066696c6500",
+      "after_hex": "14000000bdabcbf9d3d0bbe1bbb0b5bcb3f6b5bdcec4bcfe0000000000000000",
+      "references": [
+        5996370
+      ],
+      "purpose": "sidebar_session_context_menu",
+      "consumer_method": "TreeSessionsContextPopup"
+    },
+    {
+      "offset": 5998692,
+      "english": "Edit",
+      "chinese": "编辑",
+      "before_hex": "040000004564697400",
+      "after_hex": "04000000b1e0bcad00",
+      "references": [
+        5996386
+      ],
+      "purpose": "sidebar_session_context_menu",
+      "consumer_method": "TreeSessionsContextPopup"
+    },
+    {
+      "offset": 5998708,
+      "english": "Delete",
+      "chinese": "删除",
+      "before_hex": "0600000044656c65746500",
+      "after_hex": "04000000c9beb3fd000000",
+      "references": [
+        5996402
+      ],
+      "purpose": "sidebar_session_context_menu",
+      "consumer_method": "TreeSessionsContextPopup"
+    },
+    {
+      "offset": 5998724,
+      "english": "Execute",
+      "chinese": "执行",
+      "before_hex": "070000004578656375746500",
+      "after_hex": "04000000d6b4d0d000000000",
+      "references": [
+        5996418
+      ],
+      "purpose": "sidebar_session_context_menu",
+      "consumer_method": "TreeSessionsContextPopup"
+    },
+    {
+      "offset": 5998740,
+      "english": "Share these sessions with my team",
+      "chinese": "与团队共享这些会话",
+      "before_hex": "2100000053686172652074686573652073657373696f6e732077697468206d79207465616d00",
+      "after_hex": "12000000d3ebcdc5b6d3b9b2cfedd5e2d0a9bbe1bbb000000000000000000000000000000000",
+      "references": [
+        5996434
+      ],
+      "purpose": "sidebar_session_context_menu",
+      "consumer_method": "TreeSessionsContextPopup"
+    },
+    {
+      "offset": 5998784,
+      "english": "Copy to \"User sessions\" tree",
+      "chinese": "复制到“用户会话”",
+      "before_hex": "1c000000436f707920746f2022557365722073657373696f6e7322207472656500",
+      "after_hex": "12000000b8b4d6c6b5bda1b0d3c3bba7bbe1bbb0a1b10000000000000000000000",
+      "references": [
+        5996494
+      ],
+      "purpose": "sidebar_session_context_menu",
+      "consumer_method": "TreeSessionsContextPopup"
+    },
+    {
+      "offset": 5998908,
+      "english": "Duplicate these shared sessions",
+      "chinese": "复制这些共享会话",
+      "before_hex": "1f0000004475706c6963617465207468657365207368617265642073657373696f6e7300",
+      "after_hex": "10000000b8b4d6c6d5e2d0a9b9b2cfedbbe1bbb000000000000000000000000000000000",
+      "references": [
+        5996895
+      ],
+      "purpose": "sidebar_session_context_menu",
+      "consumer_method": "TreeSessionsContextPopup"
+    },
+    {
+      "offset": 5998948,
+      "english": "Clear saved sessions",
+      "chinese": "清空已保存的会话",
+      "before_hex": "14000000436c6561722073617665642073657373696f6e7300",
+      "after_hex": "10000000c7e5bfd5d2d1b1a3b4e6b5c4bbe1bbb00000000000",
+      "references": [
+        5997039
+      ],
+      "purpose": "sidebar_session_context_menu",
+      "consumer_method": "TreeSessionsContextPopup"
+    },
+    {
+      "offset": 5998980,
+      "english": "Edit session",
+      "chinese": "编辑会话",
+      "before_hex": "0c000000456469742073657373696f6e00",
+      "after_hex": "08000000b1e0bcadbbe1bbb00000000000",
+      "references": [
+        5997492
+      ],
+      "purpose": "sidebar_session_context_menu",
+      "consumer_method": "TreeSessionsContextPopup"
+    },
+    {
+      "offset": 5999004,
+      "english": "Delete session",
+      "chinese": "删除会话",
+      "before_hex": "0e00000044656c6574652073657373696f6e00",
+      "after_hex": "08000000c9beb3fdbbe1bbb000000000000000",
+      "references": [
+        5997508
+      ],
+      "purpose": "sidebar_session_context_menu",
+      "consumer_method": "TreeSessionsContextPopup"
+    },
+    {
+      "offset": 5999028,
+      "english": "Duplicate session",
+      "chinese": "复制会话",
+      "before_hex": "110000004475706c69636174652073657373696f6e00",
+      "after_hex": "08000000b8b4d6c6bbe1bbb000000000000000000000",
+      "references": [
+        5997524
+      ],
+      "purpose": "sidebar_session_context_menu",
+      "consumer_method": "TreeSessionsContextPopup"
+    },
+    {
+      "offset": 5999056,
+      "english": "Rename session",
+      "chinese": "重命名会话",
+      "before_hex": "0e00000052656e616d652073657373696f6e00",
+      "after_hex": "0a000000d6d8c3fcc3fbbbe1bbb00000000000",
+      "references": [
+        5997540
+      ],
+      "purpose": "sidebar_session_context_menu",
+      "consumer_method": "TreeSessionsContextPopup"
+    },
+    {
+      "offset": 5999080,
+      "english": "Edit folder",
+      "chinese": "编辑文件夹",
+      "before_hex": "0b0000004564697420666f6c64657200",
+      "after_hex": "0a000000b1e0bcadcec4bcfebcd00000",
+      "references": [
+        5997998
+      ],
+      "purpose": "sidebar_session_context_menu",
+      "consumer_method": "TreeSessionsContextPopup"
+    },
+    {
+      "offset": 5999100,
+      "english": "Delete folder",
+      "chinese": "删除文件夹",
+      "before_hex": "0d00000044656c65746520666f6c64657200",
+      "after_hex": "0a000000c9beb3fdcec4bcfebcd000000000",
+      "references": [
+        5998014
+      ],
+      "purpose": "sidebar_session_context_menu",
+      "consumer_method": "TreeSessionsContextPopup"
+    },
+    {
+      "offset": 5999124,
+      "english": "Import sessions into this folder",
+      "chinese": "导入会话到此文件夹",
+      "before_hex": "20000000496d706f72742073657373696f6e7320696e746f207468697320666f6c64657200",
+      "after_hex": "12000000b5bcc8ebbbe1bbb0b5bdb4cbcec4bcfebcd0000000000000000000000000000000",
+      "references": [
+        5998030
+      ],
+      "purpose": "sidebar_session_context_menu",
+      "consumer_method": "TreeSessionsContextPopup"
+    },
+    {
+      "offset": 5999168,
+      "english": "Export sessions from this folder",
+      "chinese": "导出此文件夹的会话",
+      "before_hex": "200000004578706f72742073657373696f6e732066726f6d207468697320666f6c64657200",
+      "after_hex": "12000000b5bcb3f6b4cbcec4bcfebcd0b5c4bbe1bbb0000000000000000000000000000000",
+      "references": [
+        5998046
+      ],
+      "purpose": "sidebar_session_context_menu",
+      "consumer_method": "TreeSessionsContextPopup"
+    },
+    {
+      "offset": 4368232,
+      "storage": "pansichar",
+      "english": "Sorry, the new master password fields do not match.",
+      "chinese": "两次输入的新主密码不一致。",
+      "before_hex": "536f7272792c20746865206e6577206d61737465722070617373776f7264206669656c647320646f206e6f74206d617463682e00",
+      "after_hex": "c1bdb4cecae4c8ebb5c4d0c2d6f7c3dcc2ebb2bbd2bbd6c2a1a30000000000000000000000000000000000000000000000000000",
+      "references": [
+        4363064
+      ],
+      "purpose": "native_master_password_error"
+    },
+    {
+      "offset": 4368284,
+      "storage": "pansichar",
+      "english": "Sorry, the master password is too weak.\rYour master password must have at least 12 characters and use at least 3 of the 4 available character types: lowercase letters, uppercase letters, numbers, and symbols.",
+      "chinese": "主密码强度不足。\r主密码至少需要 12 个字符，并包含小写字母、大写字母、数字和符号这四类字符中的至少三类。",
+      "before_hex": "536f7272792c20746865206d61737465722070617373776f726420697320746f6f207765616b2e0d596f7572206d61737465722070617373776f7264206d7573742068617665206174206c65617374203132206368617261637465727320616e6420757365206174206c656173742033206f6620746865203420617661696c61626c65206368617261637465722074797065733a206c6f77657263617365206c6574746572732c20757070657263617365206c6574746572732c206e756d626572732c20616e642073796d626f6c732e00",
+      "after_hex": "d6f7c3dcc2ebc7bfb6c8b2bbd7e3a1a30dd6f7c3dcc2ebd6c1c9d9d0e8d2aa20313220b8f6d7d6b7fba3acb2a2b0fcbaacd0a1d0b4d7d6c4b8a1a2b4f3d0b4d7d6c4b8a1a2cafdd7d6bacdb7fbbac5d5e2cbc4c0e0d7d6b7fbd6d0b5c4d6c1c9d9c8fdc0e0a1a300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "references": [
+        4363155
+      ],
+      "purpose": "native_master_password_error"
+    },
+    {
+      "offset": 4368496,
+      "storage": "pansichar",
+      "english": "Sorry, the master password is too weak.\rYour master password must have at least 8 characters and use at least 3 of the 4 available character types: lowercase letters, uppercase letters, numbers, and symbols.",
+      "chinese": "主密码强度不足。\r主密码至少需要 8 个字符，并包含小写字母、大写字母、数字和符号这四类字符中的至少三类。",
+      "before_hex": "536f7272792c20746865206d61737465722070617373776f726420697320746f6f207765616b2e0d596f7572206d61737465722070617373776f7264206d7573742068617665206174206c656173742038206368617261637465727320616e6420757365206174206c656173742033206f6620746865203420617661696c61626c65206368617261637465722074797065733a206c6f77657263617365206c6574746572732c20757070657263617365206c6574746572732c206e756d626572732c20616e642073796d626f6c732e00",
+      "after_hex": "d6f7c3dcc2ebc7bfb6c8b2bbd7e3a1a30dd6f7c3dcc2ebd6c1c9d9d0e8d2aa203820b8f6d7d6b7fba3acb2a2b0fcbaacd0a1d0b4d7d6c4b8a1a2b4f3d0b4d7d6c4b8a1a2cafdd7d6bacdb7fbbac5d5e2cbc4c0e0d7d6b7fbd6d0b5c4d6c1c9d9c8fdc0e0a1a300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "references": [
+        4363246
+      ],
+      "purpose": "native_master_password_error"
+    },
+    {
+      "offset": 4368704,
+      "storage": "pansichar",
+      "english": "Sorry, the master password is too weak.\rYour master password must have at least 7 characters.",
+      "chinese": "主密码强度不足。\r主密码至少需要 7 个字符。",
+      "before_hex": "536f7272792c20746865206d61737465722070617373776f726420697320746f6f207765616b2e0d596f7572206d61737465722070617373776f7264206d7573742068617665206174206c65617374203720636861726163746572732e00",
+      "after_hex": "d6f7c3dcc2ebc7bfb6c8b2bbd7e3a1a30dd6f7c3dcc2ebd6c1c9d9d0e8d2aa203720b8f6d7d6b7fba1a300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "references": [
+        4363308
+      ],
+      "purpose": "native_master_password_error"
+    },
+    {
+      "offset": 4368800,
+      "storage": "pansichar",
+      "english": "LAST WARNING:\r\rIF YOU FORGET YOUR MASTER PASSWORD, YOU WILL LOSE ALL YOUR STORED PASSWORDS!\r\rAre you really sure you want to continue and encrypt all your MobaXterm stored passwords database?",
+      "chinese": "最后警告：\r\r如果忘记主密码，您将丢失所有已保存的密码！\r\r是否确实要继续，并加密 MobaXterm 的整个已保存密码数据库？",
+      "before_hex": "4c415354205741524e494e473a0d0d494620594f5520464f5247455420594f5552204d41535445522050415353574f52442c20594f552057494c4c204c4f534520414c4c20594f55522053544f5245442050415353574f524453210d0d41726520796f75207265616c6c79207375726520796f752077616e7420746f20636f6e74696e756520616e6420656e637279707420616c6c20796f7572204d6f6261587465726d2073746f7265642070617373776f7264732064617461626173653f00",
+      "after_hex": "d7eebaf3beafb8e6a3ba0d0dc8e7b9fbcdfcbcc7d6f7c3dcc2eba3acc4fabdabb6aacaa7cbf9d3d0d2d1b1a3b4e6b5c4c3dcc2eba3a10d0dcac7b7f1c8b7cab5d2aabcccd0f8a3acb2a2bcd3c3dc204d6f6261587465726d20b5c4d5fbb8f6d2d1b1a3b4e6c3dcc2ebcafdbeddbfe2a3bf00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "references": [
+        4363372
+      ],
+      "purpose": "native_master_password_error"
+    },
+    {
+      "offset": 5932628,
+      "storage": "pansichar",
+      "english": "Sorry, the master password you entered is incorrect.\rMobaXterm will now be closed.\r\rIf you forgot your master password and want to use MobaXterm again, you can download our \"Reset Master Password\" tool from our website: https://mobaxterm.mobatek.net/resetmasterpassword.html.\rThis tool will disable your master password, but you will lose all your previously saved passwords.",
+      "chinese": "您输入的主密码不正确。\rMobaXterm 即将关闭。\r\r如果忘记主密码并希望重新使用 MobaXterm，可从官网下载“Reset Master Password”工具：https://mobaxterm.mobatek.net/resetmasterpassword.html。\r该工具会禁用主密码，但您将丢失此前保存的所有密码。",
+      "before_hex": "536f7272792c20746865206d61737465722070617373776f726420796f7520656e746572656420697320696e636f72726563742e0d4d6f6261587465726d2077696c6c206e6f7720626520636c6f7365642e0d0d496620796f7520666f72676f7420796f7572206d61737465722070617373776f726420616e642077616e7420746f20757365204d6f6261587465726d20616761696e2c20796f752063616e20646f776e6c6f6164206f757220225265736574204d61737465722050617373776f72642220746f6f6c2066726f6d206f757220776562736974653a2068747470733a2f2f6d6f6261787465726d2e6d6f626174656b2e6e65742f72657365746d617374657270617373776f72642e68746d6c2e0d5468697320746f6f6c2077696c6c2064697361626c6520796f7572206d61737465722070617373776f72642c2062757420796f752077696c6c206c6f736520616c6c20796f75722070726576696f75736c792073617665642070617373776f7264732e00",
+      "after_hex": "c4facae4c8ebb5c4d6f7c3dcc2ebb2bbd5fdc8b7a1a30d4d6f6261587465726d20bcb4bdabb9d8b1d5a1a30d0dc8e7b9fbcdfcbcc7d6f7c3dcc2ebb2a2cfa3cdfbd6d8d0c2cab9d3c3204d6f6261587465726da3acbfc9b4d3b9d9cdf8cfc2d4d8a1b05265736574204d61737465722050617373776f7264a1b1b9a4bedfa3ba68747470733a2f2f6d6f6261787465726d2e6d6f626174656b2e6e65742f72657365746d617374657270617373776f72642e68746d6ca1a30db8c3b9a4bedfbbe1bdfbd3c3d6f7c3dcc2eba3acb5abc4fabdabb6aacaa7b4cbc7b0b1a3b4e6b5c4cbf9d3d0c3dcc2eba1a3000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "references": [
+        5913161
+      ],
+      "purpose": "native_master_password_error"
+    },
+    {
+      "offset": 6804464,
+      "storage": "pansichar",
+      "english": "Sorry, the master password you entered is incorrect.\rMobaXterm will now be closed.\r\rIf you forgot your master password and want to use MobaXterm again, you can download our \"Reset Master Password\" tool from our website: https://mobaxterm.mobatek.net/resetmasterpassword.html.\rThis tool will disable your master password, but you will lose all your previously saved passwords.",
+      "chinese": "您输入的主密码不正确。\rMobaXterm 即将关闭。\r\r如果忘记主密码并希望重新使用 MobaXterm，可从官网下载“Reset Master Password”工具：https://mobaxterm.mobatek.net/resetmasterpassword.html。\r该工具会禁用主密码，但您将丢失此前保存的所有密码。",
+      "before_hex": "536f7272792c20746865206d61737465722070617373776f726420796f7520656e746572656420697320696e636f72726563742e0d4d6f6261587465726d2077696c6c206e6f7720626520636c6f7365642e0d0d496620796f7520666f72676f7420796f7572206d61737465722070617373776f726420616e642077616e7420746f20757365204d6f6261587465726d20616761696e2c20796f752063616e20646f776e6c6f6164206f757220225265736574204d61737465722050617373776f72642220746f6f6c2066726f6d206f757220776562736974653a2068747470733a2f2f6d6f6261787465726d2e6d6f626174656b2e6e65742f72657365746d617374657270617373776f72642e68746d6c2e0d5468697320746f6f6c2077696c6c2064697361626c6520796f7572206d61737465722070617373776f72642c2062757420796f752077696c6c206c6f736520616c6c20796f75722070726576696f75736c792073617665642070617373776f7264732e00",
+      "after_hex": "c4facae4c8ebb5c4d6f7c3dcc2ebb2bbd5fdc8b7a1a30d4d6f6261587465726d20bcb4bdabb9d8b1d5a1a30d0dc8e7b9fbcdfcbcc7d6f7c3dcc2ebb2a2cfa3cdfbd6d8d0c2cab9d3c3204d6f6261587465726da3acbfc9b4d3b9d9cdf8cfc2d4d8a1b05265736574204d61737465722050617373776f7264a1b1b9a4bedfa3ba68747470733a2f2f6d6f6261787465726d2e6d6f626174656b2e6e65742f72657365746d617374657270617373776f72642e68746d6ca1a30db8c3b9a4bedfbbe1bdfbd3c3d6f7c3dcc2eba3acb5abc4fabdabb6aacaa7b4cbc7b0b1a3b4e6b5c4cbf9d3d0c3dcc2eba1a3000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "references": [
+        6800909
+      ],
+      "purpose": "native_master_password_error"
+    },
+    {
+      "offset": 4954540,
+      "english": "Warning: you have reached the maximum number of saved sessions for the personal edition of MobaXterm.\rYou can start a new session but it will not be automatically saved.",
+      "chinese": "警告：已达到 MobaXterm 个人版可保存的会话数量上限。\r仍可启动新会话，但不会自动保存。",
+      "before_hex": "a90000005761726e696e673a20796f752068617665207265616368656420746865206d6178696d756d206e756d626572206f662073617665642073657373696f6e7320666f722074686520706572736f6e616c2065646974696f6e206f66204d6f6261587465726d2e0d596f752063616e2073746172742061206e65772073657373696f6e206275742069742077696c6c206e6f74206265206175746f6d61746963616c6c792073617665642e00",
+      "after_hex": "54000000beafb8e6a3bad2d1b4efb5bd204d6f6261587465726d20b8f6c8cbb0e6bfc9b1a3b4e6b5c4bbe1bbb0cafdc1bfc9cfcfdea1a30dc8d4bfc9c6f4b6afd0c2bbe1bbb0a3acb5abb2bbbbe1d7d4b6afb1a3b4e6a1a30000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "references": [
+        4954475
+      ],
+      "purpose": "saved_session_limit_warning"
+    },
+    {
+      "offset": 5463428,
+      "english": " character detected. Possible homograph attack (impersonation of a trusted character).",
+      "chinese": " 检测到此字符，可能有人用同形字符伪装可信字符。",
+      "before_hex": "56000000206368617261637465722064657465637465642e20506f737369626c6520686f6d6f67726170682061747461636b2028696d706572736f6e6174696f6e206f662061207472757374656420636861726163746572292e00",
+      "after_hex": "2f00000020bcecb2e2b5bdb4cbd7d6b7fba3acbfc9c4dcd3d0c8cbd3c3cdacd0ced7d6b7fbceb1d7b0bfc9d0c5d7d6b7fba1a300000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "references": [
+        5457583
+      ],
+      "purpose": "paste_confirmation_warning"
+    },
+    {
+      "offset": 5463524,
+      "english": ": the ",
+      "chinese": ": ",
+      "before_hex": "060000003a207468652000",
+      "after_hex": "020000003a200000000000",
+      "references": [
+        5457640
+      ],
+      "purpose": "paste_confirmation_warning"
+    },
+    {
+      "offset": 5463540,
+      "english": " character resembles \"",
+      "chinese": " 与“",
+      "before_hex": "160000002063686172616374657220726573656d626c6573202200",
+      "after_hex": "0500000020d3eba1b0000000000000000000000000000000000000",
+      "references": [
+        5457655
+      ],
+      "purpose": "paste_confirmation_warning"
+    },
+    {
+      "offset": 5463572,
+      "english": "\". Possible homograph attack (impersonation of a trusted character).",
+      "chinese": "”相似，可能是同形字符欺骗。",
+      "before_hex": "44000000222e20506f737369626c6520686f6d6f67726170682061747461636b2028696d706572736f6e6174696f6e206f662061207472757374656420636861726163746572292e00",
+      "after_hex": "1c000000a1b1cfe0cbc6a3acbfc9c4dccac7cdacd0ced7d6b7fbc6dbc6ada1a30000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "references": [
+        5457680
+      ],
+      "purpose": "paste_confirmation_warning"
+    },
+    {
+      "offset": 5463704,
+      "english": ": a command is piped to an interpreter. Verify that the command or script is safe before running it.",
+      "chinese": "：命令通过管道传给解释器。请确认命令或脚本安全后再运行。",
+      "before_hex": "640000003a206120636f6d6d616e6420697320706970656420746f20616e20696e7465727072657465722e2056657269667920746861742074686520636f6d6d616e64206f72207363726970742069732073616665206265666f72652072756e6e696e672069742e00",
+      "after_hex": "38000000a3bac3fcc1eecda8b9fdb9dcb5c0b4abb8f8bde2cacdc6f7a1a3c7ebc8b7c8cfc3fcc1eebbf2bdc5b1beb0b2c8abbaf3d4d9d4cbd0d0a1a3000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "references": [
+        5459182
+      ],
+      "purpose": "paste_confirmation_warning"
+    },
+    {
+      "offset": 5463816,
+      "english": ": a command is redirected to a profile script. Verify that the command or script is safe before running it.",
+      "chinese": "：命令重定向到启动配置脚本。请在运行前确认命令或脚本安全。",
+      "before_hex": "6b0000003a206120636f6d6d616e64206973207265646972656374656420746f20612070726f66696c65207363726970742e2056657269667920746861742074686520636f6d6d616e64206f72207363726970742069732073616665206265666f72652072756e6e696e672069742e00",
+      "after_hex": "3a000000a3bac3fcc1eed6d8b6a8cff2b5bdc6f4b6afc5e4d6c3bdc5b1bea1a3c7ebd4dad4cbd0d0c7b0c8b7c8cfc3fcc1eebbf2bdc5b1beb0b2c8aba1a30000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "references": [
+        5459698
+      ],
+      "purpose": "paste_confirmation_warning"
+    },
+    {
+      "offset": 5463932,
+      "english": ": a command is redirected to a SSH config file. Verify that the command or script is safe before running it.",
+      "chinese": "：命令重定向到 SSH 配置文件。请在运行前确认命令或脚本安全。",
+      "before_hex": "6c0000003a206120636f6d6d616e64206973207265646972656374656420746f20612053534820636f6e6669672066696c652e2056657269667920746861742074686520636f6d6d616e64206f72207363726970742069732073616665206265666f72652072756e6e696e672069742e00",
+      "after_hex": "3b000000a3bac3fcc1eed6d8b6a8cff2b5bd2053534820c5e4d6c3cec4bcfea1a3c7ebd4dad4cbd0d0c7b0c8b7c8cfc3fcc1eebbf2bdc5b1beb0b2c8aba1a30000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "references": [
+        5459794
+      ],
+      "purpose": "paste_confirmation_warning"
+    },
+    {
+      "offset": 5464104,
+      "english": ": the command unpacks files into the \"",
+      "chinese": "：命令会将文件解包到“",
+      "before_hex": "260000003a2074686520636f6d6d616e6420756e7061636b732066696c657320696e746f20746865202200",
+      "after_hex": "16000000a3bac3fcc1eebbe1bdabcec4bcfebde2b0fcb5bda1b00000000000000000000000000000000000",
+      "references": [
+        5460696
+      ],
+      "purpose": "paste_confirmation_warning"
+    },
+    {
+      "offset": 5464152,
+      "english": "\" folder. Verify that this will not replace some system files.",
+      "chinese": "”目录，请确认不会覆盖系统文件。",
+      "before_hex": "3e0000002220666f6c6465722e20566572696679207468617420746869732077696c6c206e6f74207265706c61636520736f6d652073797374656d2066696c65732e00",
+      "after_hex": "20000000a1b1c4bfc2bca3acc7ebc8b7c8cfb2bbbbe1b8b2b8c7cfb5cdb3cec4bcfea1a300000000000000000000000000000000000000000000000000000000000000",
+      "references": [
+        5460751
+      ],
+      "purpose": "paste_confirmation_warning"
+    },
+    {
+      "offset": 5464224,
+      "english": ": short URL detected. Verify it before downloading or executing content.",
+      "chinese": "：检测到短链接。请在下载或执行内容前核对链接。",
+      "before_hex": "480000003a2073686f72742055524c2064657465637465642e20566572696679206974206265666f726520646f776e6c6f6164696e67206f7220657865637574696e6720636f6e74656e742e00",
+      "after_hex": "2e000000a3babcecb2e2b5bdb6ccc1b4bdd3a1a3c7ebd4dacfc2d4d8bbf2d6b4d0d0c4dac8ddc7b0bacbb6d4c1b4bdd3a1a3000000000000000000000000000000000000000000000000000000",
+      "references": [
+        5461125
+      ],
+      "purpose": "paste_confirmation_warning"
+    },
+    {
+      "offset": 5464308,
+      "english": ": unprotected URL detected (HTTP instead of HTTPS). Your connection may be intercepted.",
+      "chinese": "：检测到未加密的 HTTP 链接，连接可能被截获。",
+      "before_hex": "570000003a20756e70726f7465637465642055524c20646574656374656420284854545020696e7374656164206f66204854545053292e20596f757220636f6e6e656374696f6e206d617920626520696e7465726365707465642e00",
+      "after_hex": "2c000000a3babcecb2e2b5bdceb4bcd3c3dcb5c4204854545020c1b4bdd3a3acc1acbdd3bfc9c4dcb1bbbdd8bbf1a1a30000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "references": [
+        5461434
+      ],
+      "purpose": "paste_confirmation_warning"
+    },
+    {
+      "offset": 5464580,
+      "english": " Line ",
+      "chinese": " 行 ",
+      "before_hex": "06000000204c696e652000",
+      "after_hex": "0400000020d0d020000000",
+      "references": [
+        5462052
+      ],
+      "purpose": "paste_confirmation_warning"
+    },
+    {
+      "offset": 5464596,
+      "english": " You are about to paste several lines. Each line may be executed one by one if you are inside an interactive shell.",
+      "chinese": " 即将粘贴多行内容。若正在使用交互式 Shell，每一行都可能被依次执行。",
+      "before_hex": "7300000020596f75206172652061626f757420746f207061737465207365766572616c206c696e65732e2045616368206c696e65206d6179206265206578656375746564206f6e65206279206f6e6520696620796f752061726520696e7369646520616e20696e746572616374697665207368656c6c2e00",
+      "after_hex": "4300000020bcb4bdabd5b3ccf9b6e0d0d0c4dac8dda1a3c8f4d5fdd4dacab9d3c3bdbbbba5cabd205368656c6ca3acc3bfd2bbd0d0b6bcbfc9c4dcb1bbd2c0b4ced6b4d0d0a1a300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "references": [
+        5462131
+      ],
+      "purpose": "paste_confirmation_warning"
+    },
+    {
+      "offset": 5375812,
+      "english": "<Filter packages>",
+      "chinese": "<筛选软件包>",
+      "before_hex": "110000003c46696c746572207061636b616765733e00",
+      "after_hex": "0c0000003cc9b8d1a1c8edbcfeb0fc3e000000000000",
+      "references": [
+        8196772
+      ],
+      "purpose": "mobapt_filter_placeholder"
+    },
+    {
+      "offset": 5377624,
+      "english": "  [unofficial]",
+      "chinese": "  [非官方]",
+      "before_hex": "0e00000020205b756e6f6666696369616c5d00",
+      "after_hex": "0a00000020205bb7c7b9d9b7bd5d0000000000",
+      "references": [
+        5376774
+      ],
+      "purpose": "mobapt_display"
+    },
+    {
+      "offset": 5379376,
+      "english": "  [unofficial]",
+      "chinese": "  [非官方]",
+      "before_hex": "0e00000020205b756e6f6666696369616c5d00",
+      "after_hex": "0a00000020205bb7c7b9d9b7bd5d0000000000",
+      "references": [
+        5378885
+      ],
+      "purpose": "mobapt_display"
+    },
+    {
+      "offset": 5381632,
+      "english": "Are you sure you want to install ",
+      "chinese": "确定要安装 ",
+      "before_hex": "2100000041726520796f75207375726520796f752077616e7420746f20696e7374616c6c2000",
+      "after_hex": "0b000000c8b7b6a8d2aab0b2d7b0200000000000000000000000000000000000000000000000",
+      "references": [
+        5381139
+      ],
+      "purpose": "mobapt_display"
+    },
+    {
+      "offset": 5381688,
+      "english": "Are you sure you want to remove ",
+      "chinese": "确定要卸载 ",
+      "before_hex": "2000000041726520796f75207375726520796f752077616e7420746f2072656d6f76652000",
+      "after_hex": "0b000000c8b7b6a8d2aad0b6d4d82000000000000000000000000000000000000000000000",
+      "references": [
+        5381183
+      ],
+      "purpose": "mobapt_display"
+    },
+    {
+      "offset": 5381732,
+      "english": "Please, confirm installation/update of the following package(s):\r\r",
+      "chinese": "请确认安装或更新以下软件包\r\r",
+      "before_hex": "42000000506c656173652c20636f6e6669726d20696e7374616c6c6174696f6e2f757064617465206f662074686520666f6c6c6f77696e67207061636b6167652873293a0d0d00",
+      "after_hex": "1c000000c7ebc8b7c8cfb0b2d7b0bbf2b8fcd0c2d2d4cfc2c8edbcfeb0fc0d0d000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "references": [
+        5381236
+      ],
+      "purpose": "mobapt_display"
+    },
+    {
+      "offset": 5381808,
+      "english": "Please, confirm removal of the following package(s):\r\r",
+      "chinese": "请确认卸载以下软件包\r\r",
+      "before_hex": "36000000506c656173652c20636f6e6669726d2072656d6f76616c206f662074686520666f6c6c6f77696e67207061636b6167652873293a0d0d00",
+      "after_hex": "16000000c7ebc8b7c8cfd0b6d4d8d2d4cfc2c8edbcfeb0fc0d0d000000000000000000000000000000000000000000000000000000000000000000",
+      "references": [
+        5381251
+      ],
+      "purpose": "mobapt_display"
+    },
+    {
+      "offset": 5383772,
+      "english": "Are you sure you want to create a plugin containing the package ",
+      "chinese": "确定要创建一个包含以下软件包的插件 ",
+      "before_hex": "4000000041726520796f75207375726520796f752077616e7420746f20637265617465206120706c7567696e20636f6e7461696e696e6720746865207061636b6167652000",
+      "after_hex": "23000000c8b7b6a8d2aab4b4bda8d2bbb8f6b0fcbaacd2d4cfc2c8edbcfeb0fcb5c4b2e5bcfe20000000000000000000000000000000000000000000000000000000000000",
+      "references": [
+        5383422
+      ],
+      "purpose": "mobapt_display"
+    },
+    {
+      "offset": 5383860,
+      "english": "Please, confirm the creation of a plugin that will contain the following package(s):\r\r",
+      "chinese": "请确认创建包含以下软件包的插件\r\r",
+      "before_hex": "56000000506c656173652c20636f6e6669726d20746865206372656174696f6e206f66206120706c7567696e20746861742077696c6c20636f6e7461696e2074686520666f6c6c6f77696e67207061636b6167652873293a0d0d00",
+      "after_hex": "20000000c7ebc8b7c8cfb4b4bda8b0fcbaacd2d4cfc2c8edbcfeb0fcb5c4b2e5bcfe0d0d00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "references": [
+        5383466
+      ],
+      "purpose": "mobapt_display"
+    },
+    {
+      "offset": 5877924,
+      "storage": "pansichar",
+      "english": "MobaXterm is currently running in \"portable mode\": if you install new packages, they will be deleted when closing MobaXterm.\r\rIf you want to avoid this, you will need to set a persistent \"/\" directory in \"Settings\" --> \"Configuration\" --> \"Persistent root directory\".\r\rDo you want to launch MobApt Package Manager anyway?",
+      "chinese": "当前使用临时根目录。通过 MobApt 安装的软件包会在退出 MobaXterm 时删除。\r\r如需保留软件包，请在设置中配置持久化根目录（/）。\r\r仍要打开 MobApt 软件包管理器吗？",
+      "before_hex": "4d6f6261587465726d2069732063757272656e746c792072756e6e696e6720696e2022706f727461626c65206d6f6465223a20696620796f7520696e7374616c6c206e6577207061636b616765732c20746865792077696c6c2062652064656c65746564207768656e20636c6f73696e67204d6f6261587465726d2e0d0d496620796f752077616e7420746f2061766f696420746869732c20796f752077696c6c206e65656420746f2073657420612070657273697374656e7420222f22206469726563746f727920696e202253657474696e677322202d2d3e2022436f6e66696775726174696f6e22202d2d3e202250657273697374656e7420726f6f74206469726563746f7279222e0d0d446f20796f752077616e7420746f206c61756e6368204d6f62417074205061636b616765204d616e6167657220616e797761793f00",
+      "after_hex": "b5b1c7b0cab9d3c3c1d9cab1b8f9c4bfc2bca1a3cda8b9fd204d6f6241707420b0b2d7b0b5c4c8edbcfeb0fcbbe1d4dacdcbb3f6204d6f6261587465726d20cab1c9beb3fda1a30d0dc8e7d0e8b1a3c1f4c8edbcfeb0fca3acc7ebd4dac9e8d6c3d6d0c5e4d6c3b3d6bec3bbafb8f9c4bfc2bca3a82fa3a9a1a30d0dc8d4d2aab4f2bfaa204d6f6241707420c8edbcfeb0fcb9dcc0edc6f7c2f0a3bf00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "references": [
+        5867847
+      ],
+      "purpose": "mobapt_display"
+    },
+    {
+      "offset": 5878324,
+      "english": "MobApt package manager",
+      "chinese": "MobApt 软件包管理器",
+      "before_hex": "160000004d6f62417074207061636b616765206d616e6167657200",
+      "after_hex": "130000004d6f6241707420c8edbcfeb0fcb9dcc0edc6f700000000",
+      "references": [
+        5867950
+      ],
+      "purpose": "mobapt_display"
+    },
+    {
+      "offset": 5878356,
+      "english": "Yes",
+      "chinese": "是",
+      "before_hex": "0300000059657300",
+      "after_hex": "02000000cac70000",
+      "references": [
+        5867955
+      ],
+      "purpose": "mobapt_display"
+    },
+    {
+      "offset": 5878368,
+      "english": "No",
+      "chinese": "否",
+      "before_hex": "020000004e6f00",
+      "after_hex": "02000000b7f100",
+      "references": [
+        5867960
+      ],
+      "purpose": "mobapt_display"
+    },
+    {
+      "offset": 5878380,
+      "english": "You are currently using the local terminal in 32-bit mode.\rThe packages provided here will not be up to date,\rbecause 32-bit Cygwin packages are not maintained anymore.\r\rIf you want to have up to date packages, you can switch\ryour local terminal to 64-bit mode.\r\r\rDo you want to switch to this new local terminal?\rWARNING: this will restart MobaXterm!",
+      "chinese": "当前使用的是 32 位本地终端。\r32 位 Cygwin 软件包已停止维护，\r此处的软件包可能不是最新版本。\r\r如需获取较新的软件包，\r可以将本地终端切换为 64 位模式。\r\r\r是否切换到 64 位本地终端？\r注意，切换会重启 MobaXterm！",
+      "before_hex": "5f010000596f75206172652063757272656e746c79207573696e6720746865206c6f63616c207465726d696e616c20696e2033322d626974206d6f64652e0d546865207061636b616765732070726f766964656420686572652077696c6c206e6f7420626520757020746f20646174652c0d626563617573652033322d6269742043796777696e207061636b6167657320617265206e6f74206d61696e7461696e656420616e796d6f72652e0d0d496620796f752077616e7420746f206861766520757020746f2064617465207061636b616765732c20796f752063616e207377697463680d796f7572206c6f63616c207465726d696e616c20746f2036342d626974206d6f64652e0d0d0d446f20796f752077616e7420746f2073776974636820746f2074686973206e6577206c6f63616c207465726d696e616c3f0d5741524e494e473a20746869732077696c6c2072657374617274204d6f6261587465726d2100",
+      "after_hex": "ce000000b5b1c7b0cab9d3c3b5c4cac720333220cebbb1beb5d8d6d5b6cba1a30d333220cebb2043796777696e20c8edbcfeb0fcd2d1cda3d6b9ceacbba4a3ac0db4cbb4a6b5c4c8edbcfeb0fcbfc9c4dcb2bbcac7d7eed0c2b0e6b1bea1a30d0dc8e7d0e8bbf1c8a1bdcfd0c2b5c4c8edbcfeb0fca3ac0dbfc9d2d4bdabb1beb5d8d6d5b6cbc7d0bbbbceaa20363420cebbc4a3cabda1a30d0d0dcac7b7f1c7d0bbbbb5bd20363420cebbb1beb5d8d6d5b6cba3bf0dd7a2d2e2a3acc7d0bbbbbbe1d6d8c6f4204d6f6261587465726da3a10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "references": [
+        5868002
+      ],
+      "purpose": "mobapt_display"
+    },
+    {
+      "offset": 5878916,
+      "storage": "pansichar",
+      "english": "MobApt did not manage to download the package index from cygwin mirror.\rYou may not have access to the online repository from this computer...\r\rIf you still want to install additional packages into MobaXterm,\ryou can create a plugin from a computer that has internet access\rby using the \"apt plugin <packagename>\" command.",
+      "chinese": "MobApt 无法从 Cygwin 镜像下载软件包索引。\r此计算机可能无法访问软件源。\r\r如仍需安装软件包，\r可在能访问互联网的计算机上创建插件，\r命令为 apt plugin <packagename>。",
+      "before_hex": "4d6f6241707420646964206e6f74206d616e61676520746f20646f776e6c6f616420746865207061636b61676520696e6465782066726f6d2063796777696e206d6972726f722e0d596f75206d6179206e6f7420686176652061636365737320746f20746865206f6e6c696e65207265706f7369746f72792066726f6d207468697320636f6d70757465722e2e2e0d0d496620796f75207374696c6c2077616e7420746f20696e7374616c6c206164646974696f6e616c207061636b6167657320696e746f204d6f6261587465726d2c0d796f752063616e20637265617465206120706c7567696e2066726f6d206120636f6d707574657220746861742068617320696e7465726e6574206163636573730d6279207573696e6720746865202261707420706c7567696e203c7061636b6167656e616d653e2220636f6d6d616e642e00",
+      "after_hex": "4d6f6241707420cedeb7a8b4d32043796777696e20beb5cff1cfc2d4d8c8edbcfeb0fccbf7d2fda1a30db4cbbcc6cbe3bbfabfc9c4dccedeb7a8b7c3cecac8edbcfed4b4a1a30d0dc8e7c8d4d0e8b0b2d7b0c8edbcfeb0fca3ac0dbfc9d4dac4dcb7c3cecabba5c1aacdf8b5c4bcc6cbe3bbfac9cfb4b4bda8b2e5bcfea3ac0dc3fcc1eeceaa2061707420706c7567696e203c7061636b6167656e616d653ea1a3000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "references": [
+        5868460
+      ],
+      "purpose": "mobapt_display"
+    }
+  ]
+}

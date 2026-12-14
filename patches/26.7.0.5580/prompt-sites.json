@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "upstream_version": "26.7.0.5580",
+  "source_sha256": "e369cf998f0370a878396ca2d1aa1709b8203038f098c08aa3ed0c87fa1a48de",
+  "sites": [
+    {
+      "rva": 4446280,
+      "kind": "message",
+      "before_hex": "8b10ff92ec000000",
+      "context_before_hex": "eb148b83000300008b50488b8308030000e89ab3c4ff8bc3",
+      "consumer": "TFormMessageBox.MsgBox after suppression keys and button layout"
+    },
+    {
+      "rva": 5590460,
+      "kind": "store",
+      "before_hex": "8b10ff92ec000000",
+      "context_before_hex": "bd008b0033c98b15f8e1bf00e8239c0f00a1b441bd008b00",
+      "consumer": "GetnSaveCredPassword: TFormStorePasswords.ShowModal"
+    },
+    {
+      "rva": 5685495,
+      "kind": "store",
+      "before_hex": "8b10ff92ec000000",
+      "context_before_hex": "bd008b0033c98b15f8e1bf00e8e8280e00a1b441bd008b00",
+      "consumer": "SavePasswordRegistry: TFormStorePasswords.ShowModal"
+    },
+    {
+      "rva": 5688419,
+      "kind": "store",
+      "before_hex": "8b10ff92ec000000",
+      "context_before_hex": "bd008b0033c98b15f8e1bf00e87c1d0e00a1b441bd008b00",
+      "consumer": "SavePasswordIni: TFormStorePasswords.ShowModal"
+    },
+    {
+      "rva": 6705418,
+      "kind": "input_label",
+      "before_hex": "e8b598fdff",
+      "context_before_hex": "8b008b902c030000a12c4ebd008b008b80000300008b4dfc",
+      "consumer": "MobaInputDialog: MessagePrincipal label, text argument ECX"
+    }
+  ]
+}

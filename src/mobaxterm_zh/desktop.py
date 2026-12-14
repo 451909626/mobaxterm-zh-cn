@@ -71,7 +71,7 @@ def apply_package(payload, source_zip, output, progress=None):
             f"请双击“{LAUNCHER_NAME}”使用，主界面与终端右键菜单将显示中文。\n"
             + toolbar_notice(report) + "\n"
             "此目录根据您提供的官方 " + info["upstream_version"] + " 便携包在本机生成，原包保留原样。\n"
-            "两个 CygUtils 组件为对应版本的官方原文件。配置为新配置，旧会话需单独迁移。\n",
+            "随附的 CygUtils 组件与对应版本的官方原文件一致。配置为新配置，旧会话需单独迁移。\n",
             encoding="utf-8")
         if (stage.parent != Path(temporary).resolve() or stage.parent.parent != output.parent
                 or output.exists()):

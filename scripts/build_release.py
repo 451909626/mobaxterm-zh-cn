@@ -19,7 +19,7 @@ from mobaxterm_zh.patcher import load_spec
 from mobaxterm_zh.release import (TOOL_VERSION, LAUNCHER_NAME, PORTABLE_NOTICES, asset_name, portable_asset_name,
                                  audit_archive, audit_portable_archive, official_version, upstream_for_tag, toolbar_notice)
 from mobaxterm_zh.download import download_upstream
-from mobaxterm_zh.upstream import select_upstream
+from mobaxterm_zh.upstream import plugin_names, select_upstream
 
 
 def dependency_notices(folder):
@@ -71,7 +71,8 @@ def build_release(upstream_version, tool_version, output, source_zip=None):
         # Keep the verified original outside the release payload.
         icon_source = work / version["upstream_main_name"]
         icon_source.write_bytes(upstream_files[icon_source.name])
-        launcher = build_launcher(REPO, work / "compiled-launcher", version["main_output_name"], icon_from=icon_source)
+        launcher = build_launcher(REPO, work / "compiled-launcher", version["main_output_name"],
+                                  icon_from=icon_source, localization_release=version["localization_release"])
         if read_application_icons(launcher) != read_application_icons(icon_source):
             raise ValueError("Release launcher icon resources differ from the verified original")
         (payload / "launcher").mkdir()
@@ -129,12 +130,13 @@ def build_release(upstream_version, tool_version, output, source_zip=None):
         portable_test = json.loads(applied.read_text(encoding="utf-8"))
         if not portable_test["ok"] or portable_test["build"]["localized_exe_sha256"] != version["localized_exe_sha256"]:
             raise ValueError("Frozen tool reconstruction failed")
+        plugins = plugin_names(version)
         notices = {
             "汉化说明.txt": ("MobaXterm " + short + " 非官方简体中文便携版\n\n"
                           "汉化修订：" + version["localization_release"] + "；工具构建：" + tool_version + "。\n"
                           f"解压到独立目录后双击“{LAUNCHER_NAME}”。无需运行汉化工具或安装 Python。\n"
                           "汉化启动器内置对应官方原包图标，创建桌面快捷方式时自动显示。\n"
-                          "前三个程序文件沿用官方便携包的名称和根目录结构；主程序已汉化，两个 CygUtils 组件保留原版。\n"
+                          "沿用官方便携包的文件名和根目录结构。主程序已汉化，随附的 CygUtils 组件保持原样。\n"
                           "终端右键菜单中文由附带启动器提供；直接打开主 EXE 不会自动启用该菜单功能。\n"
                           + toolbar_notice(version) + "\n"
                           "此包不携带用户配置、会话、凭据或日志。首次运行会在本目录创建配置，旧会话需自行迁移。\n"
@@ -145,14 +147,14 @@ def build_release(upstream_version, tool_version, output, source_zip=None):
                               "原始软件许可：https://mobaxterm.mobatek.net/license.html\n"
                               "官网：https://mobaxterm.mobatek.net/\n"
                               "官方许可对修改及修改版分发设有限制；本项目 MIT 许可证不替代上游许可，也不表示获得官方额外授权。\n"),
-            "组件许可说明.txt": ("CygUtils.plugin 与 CygUtils64.plugin 为对应官方便携包的原文件，未做修改。\n"
+            "组件许可说明.txt": (" 与 ".join(plugins) + " 为对应官方便携包的原文件，未做修改。\n"
                               "MobaXterm 内置与外部组件分别适用其上游许可：\nhttps://mobaxterm.mobatek.net/license.html\n"
                               "组件源码及许可：https://download.mobatek.net/sources/\n"
                               "中文启动器为独立编写的 .NET Framework 程序，自编代码适用附带 MIT 许可。内置的官方图标由 Mobatek 享有相应权利；操作系统运行组件不随包附带。\n"),
         }
         portable_archive = output / (portable_asset_name(upstream_version) + ".zip")
         with zipfile.ZipFile(portable_archive, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
-            for filename in (version["upstream_main_name"], "CygUtils.plugin", "CygUtils64.plugin", LAUNCHER_NAME):
+            for filename in (version["upstream_main_name"], *plugins, LAUNCHER_NAME):
                 z.write(portable / filename, filename)
             for filename in sorted(PORTABLE_NOTICES):
                 z.writestr(filename, notices[filename].encode("utf-8-sig"))
@@ -173,7 +175,7 @@ def build_release(upstream_version, tool_version, output, source_zip=None):
                  "| `" + portable_archive.name + "` | 已汉化便携包，解压后双击 `" + LAUNCHER_NAME + "` |\n"
                  "| `" + archive.name + "` | 预编译图形化工具，可自行选择官方原包生成汉化副本 |\n"
                  "| `SHA256SUMS.txt` | 两个 ZIP 的 SHA-256 |\n\n"
-                 "便携包保留官方三个文件的名称和根目录结构，附带中文启动器与说明。两个 CygUtils 组件未修改，不携带用户配置、会话或日志。\n\n"
+                 "便携包沿用官方文件名和根目录结构，附带中文启动器与说明。随附的 CygUtils 组件保持原样，包内不含用户配置、会话或日志。\n\n"
                  "工具和便携包无需安装 Python 或编译环境。此为非官方修改版，MobaXterm 及组件仍适用各自上游许可；MIT 仅覆盖自编工具和有权授权的贡献。\n\n"
                  "[官方原包下载](" + version["official_archive_url"] + ") · "
                  "[官网下载页](" + version["official_download_page"] + ")\n" + pending)

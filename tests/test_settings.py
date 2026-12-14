@@ -12,8 +12,10 @@ from mobaxterm_zh.settings import (ASSIGN_RVA, CANONICAL, COMBO_LABELS, DISPLAY,
 
 
 class SettingsTests(unittest.TestCase):
+    version = "26.6.0.5560"
+
     def test_only_reviewed_display_pairs_are_allowed(self):
-        version, forms, _ = load_spec(REPO, "26.6.0.5560")
+        version, forms, _ = load_spec(REPO, self.version)
         self.assertEqual(version["settings_combo_controls"], len(COMBO_LABELS))
         form = next(x for x in forms["forms"] if x["name"] == "TFORMPARAMS")
         actual = [x for x in form["patches"] if x["component"] in COMBO_LABELS
@@ -145,6 +147,10 @@ class SettingsTests(unittest.TestCase):
                             self.assertEqual(reached, ["native_item", "returned"])
                         count += 1
         self.assertGreaterEqual(count, 100)
+
+
+class Settings267Tests(SettingsTests):
+    version = "26.7.0.5580"
 
 
 if __name__ == "__main__":

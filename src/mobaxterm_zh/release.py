@@ -4,7 +4,9 @@ import hashlib
 import re
 import zipfile
 
-TOOL_VERSION = "2.6.13"
+from .upstream import plugin_names
+
+TOOL_VERSION = "2.6.14"
 LAUNCHER_NAME = "MobaXterm_zh-CN.exe"
 TAG = re.compile(r"v(\d+\.\d+)\Z")
 
@@ -99,8 +101,7 @@ PORTABLE_NOTICES = {"汉化说明.txt", "汉化工具-MIT-LICENSE.txt", "上游�
 def audit_portable_archive(path, version, launcher_sha256):
     """Match the official flat layout, reviewed executable and original plugins."""
     required = {version["upstream_main_name"]: version["localized_exe_sha256"],
-                "CygUtils.plugin": version["files"]["CygUtils.plugin"],
-                "CygUtils64.plugin": version["files"]["CygUtils64.plugin"],
+                **{name: version["files"][name] for name in plugin_names(version)},
                 LAUNCHER_NAME: launcher_sha256}
     with zipfile.ZipFile(path) as archive:
         names = archive.namelist()

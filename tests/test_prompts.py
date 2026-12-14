@@ -15,19 +15,20 @@ from unicorn.x86_const import (UC_X86_REG_EAX as EAX, UC_X86_REG_EBX as EBX,
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
 from mobaxterm_zh.prompts import (assemble, translate_bytes, variants, FORM_FIELDS, MAX_INPUT,
-                                 NEW_STRING_RVA, CLEAR_STRING_RVA, GETTER_RVA, SETTER_RVA,
-                                 LABEL_HELPER_RVA)
+                                 NEW_STRING_RVA, CLEAR_STRING_RVA)
+from mobaxterm_zh.native import native_ui
 
 
 class Machine:
-    def __init__(self, base, payload, rva=0x1100000, fail_alloc=False):
+    def __init__(self, base, payload, ui, rva=0x1100000, fail_alloc=False):
+        self.ui = ui
         self.base, self.rva, self.fail_alloc = base, rva, fail_alloc
         self.uc = Uc(UC_ARCH_X86, UC_MODE_32)
         self.uc.mem_map(base + rva, (len(payload) + 0xFFF) & ~0xFFF, UC_PROT_READ | UC_PROT_EXEC)
         self.uc.mem_write(base + rva, payload)
-        for page in {target & ~0xFFF for target in (NEW_STRING_RVA, CLEAR_STRING_RVA, GETTER_RVA, SETTER_RVA, LABEL_HELPER_RVA)}:
+        for page in {target & ~0xFFF for target in (NEW_STRING_RVA, CLEAR_STRING_RVA, self.ui.getter, self.ui.setter, self.ui.input_label)}:
             self.uc.mem_map(base + page, 0x1000)
-        for target in (NEW_STRING_RVA, CLEAR_STRING_RVA, GETTER_RVA, SETTER_RVA, LABEL_HELPER_RVA):
+        for target in (NEW_STRING_RVA, CLEAR_STRING_RVA, self.ui.getter, self.ui.setter, self.ui.input_label):
             self.uc.mem_write(base + target, b"\xc3")
         self.uc.mem_map(0x3000000, 0x200000)
         self.uc.mem_map(0x4000000, 0x10000)
@@ -90,7 +91,7 @@ class Machine:
                 uc.reg_write(ECX, 0xB1B2B3B4)
                 uc.reg_write(EDX, 0xC1C2C3C4)
                 uc.reg_write(FLAGS, 0x202)
-            elif address == self.base + GETTER_RVA:
+            elif address == self.base + self.ui.getter:
                 control, out = uc.reg_read(EAX), uc.reg_read(EDX)
                 if control not in self.states:
                     raise AssertionError("Read outside reviewed caption controls")
@@ -102,7 +103,7 @@ class Machine:
                 uc.reg_write(ECX, 0x28282828)
                 uc.reg_write(EDX, 0x38383838)
                 uc.reg_write(FLAGS, 0x202)
-            elif address == self.base + SETTER_RVA:
+            elif address == self.base + self.ui.setter:
                 control = uc.reg_read(EAX)
                 if control not in self.states:
                     raise AssertionError("Write outside reviewed caption controls")
@@ -113,7 +114,7 @@ class Machine:
                 uc.reg_write(ECX, 0x58585858)
                 uc.reg_write(EDX, 0x68686868)
                 uc.reg_write(FLAGS, 0x202)
-            elif address in (self.modal, self.base + LABEL_HELPER_RVA):
+            elif address in (self.modal, self.base + self.ui.input_label):
                 callback = on_modal if address == self.modal else on_label
                 if callback:
                     callback(self, initial)
@@ -130,9 +131,12 @@ class Machine:
 
 
 class PromptTests(unittest.TestCase):
+    version = "26.6.0.5560"
+
     @classmethod
     def setUpClass(cls):
-        folder = REPO / "patches/26.6.0.5560"
+        cls.ui = native_ui(cls.version)
+        folder = REPO / "patches" / cls.version
         cls.catalog = json.loads((folder / "connection-prompts.json").read_text(encoding="utf-8"))
         cls.recipe = json.loads((folder / "prompt-sites.json").read_text(encoding="utf-8"))
         cls.payload, _, cls.entries, cls.renderers = assemble(0x1100000, cls.catalog, cls.recipe["sites"])
@@ -158,7 +162,7 @@ class PromptTests(unittest.TestCase):
         for base in (0x400000, 0x1400000):
             for group, value in cases:
                 with self.subTest(base=base, group=group, size=None if value is None else len(value)):
-                    machine = Machine(base, self.payload)
+                    machine = Machine(base, self.payload, self.ui)
                     pointer = machine.put(0x3003008, value)
                     initial = machine.run(self.renderers[group], {EDX: pointer})
                     actual = machine.read(machine.uc.reg_read(EAX))
@@ -170,7 +174,7 @@ class PromptTests(unittest.TestCase):
                     if pointer:
                         self.assertEqual(machine.read(pointer), value)
                     count += 1
-            machine = Machine(base, self.payload)
+            machine = Machine(base, self.payload, self.ui)
             pointer = machine.put(0x3003008, b"x")
             machine.uc.mem_write(pointer - 4, struct.pack("<I", MAX_INPUT + 1))
             machine.run(self.renderers["body"], {EDX: pointer})
@@ -185,7 +189,7 @@ class PromptTests(unittest.TestCase):
         for base in (0x400000, 0x1400000):
             for kind, fields in FORM_FIELDS.items():
                 for result in (0, 1, 2, 3, 4):
-                    machine = Machine(base, self.payload)
+                    machine = Machine(base, self.payload, self.ui)
                     machine.result = result
                     obj, vmt = 0x3001000, 0x3002000
                     machine.uc.mem_write(obj, struct.pack("<I", vmt))
@@ -226,7 +230,7 @@ class PromptTests(unittest.TestCase):
                     self.assertEqual(machine.uc.reg_read(ESP), initial[ESP] + 4)
                     count += 1
             for text in (b"Please enter your master password", b"Unknown server question", None):
-                machine = Machine(base, self.payload)
+                machine = Machine(base, self.payload, self.ui)
                 pointer = machine.put(0x3003008, text)
                 def label(m, initial):
                     self.assertEqual(m.uc.reg_read(EAX), initial[EAX])
@@ -235,7 +239,7 @@ class PromptTests(unittest.TestCase):
                     self.assertEqual(m.read(m.uc.reg_read(ECX)), translated if translated is not None else text)
                     self.assertEqual(m.uc.reg_read(FLAGS), initial[FLAGS])
                 initial = machine.run(self.entries["input_label"], {ECX: pointer}, on_label=label)
-                self.assertEqual(machine.modal_calls, [base + LABEL_HELPER_RVA])
+                self.assertEqual(machine.modal_calls, [base + self.ui.input_label])
                 self.assertFalse(machine.allocations)
                 if pointer:
                     self.assertEqual(machine.read(pointer), text)
@@ -245,7 +249,7 @@ class PromptTests(unittest.TestCase):
         print("Connection prompt lifecycle cases:", count)
 
     def test_password_requirements_loss_warning_and_fingerprint_fields_remain_explicit(self):
-        folder = REPO / "patches/26.6.0.5560"
+        folder = REPO / "patches" / self.version
         literals = json.loads((folder / "literals.json").read_text(encoding="utf-8"))
         errors = [x for x in literals["literals"] if x.get("purpose") == "native_master_password_error"]
         self.assertEqual(len(errors), 7)
@@ -275,12 +279,16 @@ class PromptTests(unittest.TestCase):
         for base in (0x400000, 0x1400000):
             for group in ("body", "store"):
                 for action, chinese in (("save", "保存"), ("update", "更新")):
-                    machine = Machine(base, self.payload)
+                    machine = Machine(base, self.payload, self.ui)
                     text = ("Do you want to " + action + " password for credential User@Host?").encode("ascii")
                     pointer = machine.put(0x3003008, text)
                     machine.run(self.renderers[group], {EDX: pointer})
                     self.assertEqual(machine.read(machine.uc.reg_read(EAX)),
                                      ("是否" + chinese + "凭据 User@Host 的密码？").encode("gbk"))
+
+
+class Prompt267Tests(PromptTests):
+    version = "26.7.0.5580"
 
 
 if __name__ == "__main__":

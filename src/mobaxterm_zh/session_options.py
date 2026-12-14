@@ -8,6 +8,7 @@ import struct
 
 import pefile
 
+from .native import UI_266, native_ui
 from .toolbar import align
 
 
@@ -189,10 +190,10 @@ for _name in ("ComboPersistentRoot", "ComboPersistentHome", "ComboPersistentIni"
     _component = "FormParams.PC36.OngletProGeneral." + _name
     VALUE_LABELS[_component] = LABELS[("TFORMPARAMS", _component)]
 ITEM_LIMITS = {"FormColorsSelector.sComboBox8": 11}
-GETTER_RVA = 0x893FC
-FIND_RVA = 0x6B1F5C
+GETTER_RVA = UI_266.getter
+FIND_RVA = UI_266.find_text
 ASSIGN_RVA = 0x5170
-SETTER_RVA = 0x8942C
+SETTER_RVA = UI_266.setter
 CAPTION_LABELS = {
     "FormSessionEdit.sBitBtn7": (("Save", "保存"), ("OK", "确定")),
     "FormSessionEdit.sBitBtn8": (("Close", "关闭"), ("Cancel", "取消")),
@@ -212,7 +213,7 @@ def permitted(form, value, target):
             and value["value"] != target)
 
 
-def assemble(rva, sites):
+def assemble(rva, sites, ui=UI_266):
     code, labels, fixups, string_fixups, entries = bytearray(), {}, [], [], {}
 
     def emit(value): code.extend(value)
@@ -272,7 +273,7 @@ def assemble(rva, sites):
                 label(following)
             label(prefix + "_caption_done")
             emit(bytes.fromhex("619d"))
-            relative(b"\xe9", SETTER_RVA)
+            relative(b"\xe9", ui.setter)
             continue
         values = [(a, b) for a, b in VALUE_LABELS[site["control"]] if a != b]
         if site["kind"] == "item":
@@ -282,12 +283,12 @@ def assemble(rva, sites):
         emit(bytes.fromhex("9c6083ec10"))
         if site["kind"] == "text":
             emit(bytes.fromhex("891424"))  # save the native output pointer
-            relative(b"\xe8", GETTER_RVA)
+            relative(b"\xe8", ui.getter)
         elif site["kind"] == "item":
             emit(bytes.fromhex("890c24"))
             emit(bytes.fromhex(site["before_hex"])[2:])
         elif site["kind"] == "findtext":
-            relative(b"\xe8", FIND_RVA)
+            relative(b"\xe8", ui.find_text)
         else:
             emit(bytes.fromhex("ff5154"))  # native lookup first, for custom/unchanged items
         capture_return()
@@ -313,7 +314,7 @@ def assemble(rva, sites):
                 emit(bytes.fromhex("8b44242c"))
                 if site["kind"] == "findtext":
                     emit(bytes.fromhex("8b4c2428"))
-                    relative(b"\xe8", FIND_RVA)
+                    relative(b"\xe8", ui.find_text)
                 else:
                     emit(bytes.fromhex("8b08ff5154"))
                 capture_return()
@@ -341,7 +342,8 @@ def assemble(rva, sites):
 
 def patch(data, spec):
     pe = pefile.PE(data=data)
-    if spec["upstream_version"] != "26.6.0.5560" or pe.FILE_HEADER.Machine != 0x14C or pe.OPTIONAL_HEADER.Magic != 0x10B:
+    ui = native_ui(spec["upstream_version"])
+    if pe.FILE_HEADER.Machine != 0x14C or pe.OPTIONAL_HEADER.Magic != 0x10B:
         raise ValueError("No reviewed session option adapter for this executable")
     sites = spec["sites"]
     seen = set()
@@ -355,13 +357,13 @@ def patch(data, spec):
         if len(expected) != 5 or data[at:at + 5] != expected or data[at - len(before):at] != before:
             raise ValueError("Session value call or argument provenance differs")
         if site["kind"] in ("caption", "settext"):
-            if expected != b"\xe8" + struct.pack("<i", SETTER_RVA - site["rva"] - 5):
+            if expected != b"\xe8" + struct.pack("<i", ui.setter - site["rva"] - 5):
                 raise ValueError("Unexpected native session caption setter")
         elif site["kind"] == "findtext":
-            if expected != b"\xe8" + struct.pack("<i", FIND_RVA - site["rva"] - 5):
+            if expected != b"\xe8" + struct.pack("<i", ui.find_text - site["rva"] - 5):
                 raise ValueError("Unexpected native session option lookup")
         elif site["kind"] == "text":
-            if expected != b"\xe8" + struct.pack("<i", GETTER_RVA - site["rva"] - 5):
+            if expected != b"\xe8" + struct.pack("<i", ui.getter - site["rva"] - 5):
                 raise ValueError("Unexpected native session text getter")
         elif site["kind"] == "indexof":
             if expected != bytes.fromhex("8b08ff5154"):
@@ -373,7 +375,7 @@ def patch(data, spec):
         raise ValueError("No room for the reviewed session adapter section")
     rva = align(max(s.VirtualAddress + max(s.Misc_VirtualSize, s.SizeOfRawData)
                     for s in pe.sections), pe.OPTIONAL_HEADER.SectionAlignment)
-    payload, size, entries = assemble(rva, sites)
+    payload, size, entries = assemble(rva, sites, ui)
     raw_at = align(len(data), pe.OPTIONAL_HEADER.FileAlignment)
     raw_size = align(len(payload), pe.OPTIONAL_HEADER.FileAlignment)
     out = bytearray(data.ljust(raw_at, b"\0"))

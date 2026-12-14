@@ -18,6 +18,7 @@ using System.Reflection;
 
 internal static class MenuLauncher {
     const string MainFile = "";
+    const string LocalizationRelease = "standalone";
     const string MinimumVersion = "26.5";
     const uint ByPosition = 0x400, StringMask = 0x40, MenuPopupStart = 6;
     const uint MenuMessage = 0x1E1;
@@ -216,7 +217,7 @@ internal static class MenuLauncher {
     static void WriteAudit() {
         if(String.IsNullOrEmpty(AuditPath))return;
         try {
-            var state=new { release="R2.13",date=DateTime.Now.ToString("o"),target=Target,
+            var state=new { release=LocalizationRelease,date=DateTime.Now.ToString("o"),target=Target,
                 main_windows=MainWindows.Count,terminal_windows=Terminals.Count,
                 catalog_labels=Labels.Count,labels_changed=Changed,errors=Errors,
                 popup_events=Popups,last_popup=LastPopup,
@@ -251,7 +252,7 @@ internal static class MenuLauncher {
             Target=ResolveTarget(targetName);
             if(inspection!=null) {
                 var report=new { ok=true,main_file=Path.GetFileName(Target),detected_version=ValidateTarget(Target).ToString(),
-                    minimum_version=MinimumVersion,selection=String.IsNullOrEmpty(targetName)?"auto":"explicit",catalog_labels=Labels.Count };
+                    release=LocalizationRelease,minimum_version=MinimumVersion,selection=String.IsNullOrEmpty(targetName)?"auto":"explicit",catalog_labels=Labels.Count };
                 File.WriteAllText(inspection,new JavaScriptSerializer().Serialize(report),new UTF8Encoding(false));return 0;
             }
             if(attach!=0 && !String.Equals(PathOf(attach),Target,StringComparison.OrdinalIgnoreCase))throw new InvalidOperationException("指定窗口不属于本目录的汉化版。");

@@ -21,11 +21,13 @@ class VersionSelectionTests(unittest.TestCase):
         self.repo, self.source = self.root / "repo", self.root / "source"
         self.source.mkdir()
         self.specs = {}
-        for version in ("26.5.0.5542", "26.6.0.5560"):
+        for version in ("26.5.0.5542", "26.6.0.5560", "26.7.0.5580"):
             short = ".".join(version.split(".")[:2])
             main = "MobaXterm_Personal_" + short + ".exe"
             files = {main: version.encode(), "CygUtils.plugin": b"synthetic-plugin-32",
                      "CygUtils64.plugin": b"synthetic-plugin-64"}
+            if version == "26.7.0.5580":
+                del files["CygUtils.plugin"]
             self.specs[version] = (main, files)
             folder = self.repo / "patches" / version
             folder.mkdir(parents=True)
@@ -42,7 +44,7 @@ class VersionSelectionTests(unittest.TestCase):
     def metadata(self, version):
         return patch("mobaxterm_zh.upstream.read_metadata", return_value={"version": version, "product": "MobaXterm"})
 
-    def test_both_reviewed_versions_select_their_own_files(self):
+    def test_reviewed_versions_select_their_own_files(self):
         for version in self.specs:
             with self.subTest(version=version), self.metadata(version):
                 main, files = self.specs[version]
@@ -53,6 +55,14 @@ class VersionSelectionTests(unittest.TestCase):
                 selected, loaded = select_upstream(self.repo, source_dir=directory)
                 self.assertEqual(selected["upstream_version"], version)
                 self.assertEqual(loaded[main], files[main])
+
+    def test_267_rejects_a_stale_32_bit_plugin(self):
+        version = "26.7.0.5580"
+        self.supply(version)
+        with self.metadata(version):
+            (self.source / "CygUtils.plugin").write_bytes(b"obsolete")
+            with self.assertRaisesRegex(ValueError, "Unexpected executable or plugin"):
+                select_upstream(self.repo, source_dir=self.source)
 
     def test_future_version_is_inspected_but_never_patched(self):
         self.supply("26.6.0.5560")

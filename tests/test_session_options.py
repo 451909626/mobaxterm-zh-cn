@@ -7,13 +7,21 @@ import unittest
 
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
-from mobaxterm_zh.session_options import (ASSIGN_RVA, GETTER_RVA, SETTER_RVA, FIND_RVA, LABELS, VALUE_LABELS, CAPTION_LABELS, SETTEXT_LABELS, ITEM_LIMITS, assemble)
+from mobaxterm_zh.session_options import (ASSIGN_RVA, LABELS, VALUE_LABELS, CAPTION_LABELS, SETTEXT_LABELS, ITEM_LIMITS, assemble)
 from mobaxterm_zh.patcher import load_spec, permitted
 
 
+from mobaxterm_zh.native import native_ui
+
+
 class SessionOptionTests(unittest.TestCase):
+    version = "26.6.0.5560"
+
+    def setUp(self):
+        self.ui = native_ui(self.version)
+
     def test_catalog_is_scoped_and_keeps_functional_properties_protected(self):
-        version, forms, _ = load_spec(REPO, "26.6.0.5560")
+        version, forms, _ = load_spec(REPO, self.version)
         self.assertEqual(version["session_combo_controls"] + version["secondary_combo_controls"], len(LABELS))
         self.assertEqual(version["session_combo_item_labels"] + version["secondary_combo_item_labels"], sum(a != b for values in LABELS.values() for a, b in values))
         by_form = {form["name"]: form for form in forms["forms"]}
@@ -43,11 +51,11 @@ class SessionOptionTests(unittest.TestCase):
                                       UC_X86_REG_ESI as ESI, UC_X86_REG_EDI as EDI,
                                       UC_X86_REG_EBP as EBP, UC_X86_REG_ESP as ESP,
                                       UC_X86_REG_EFLAGS as FLAGS)
-        spec = json.loads((REPO / "patches/26.6.0.5560/session-values.json").read_text(encoding="utf-8"))
+        spec = json.loads((REPO / "patches" / self.version / "session-values.json").read_text(encoding="utf-8"))
         count = 0
         for base in (0x400000, 0x1400000):
             rva = 0x900000
-            payload, _, entries = assemble(rva, spec["sites"])
+            payload, _, entries = assemble(rva, spec["sites"], self.ui)
             for key, entry in entries.items():
                 component, kind, vmt_register = key
                 if kind in ("caption", "settext"): continue
@@ -73,7 +81,7 @@ class SessionOptionTests(unittest.TestCase):
                     uc.mem_map(native, 0x1000)
                     uc.mem_write(native, b"\xc3")
                     uc.mem_write(native + 0x100, b"\xc3")
-                    for target in (ASSIGN_RVA, GETTER_RVA, FIND_RVA):
+                    for target in (ASSIGN_RVA, self.ui.getter, self.ui.find_text):
                         uc.mem_map(base + (target & ~0xfff), 0x1000)
                         uc.mem_write(base + target, b"\xc3")
                     uc.mem_map(0x3000000, 0x10000)
@@ -120,20 +128,20 @@ class SessionOptionTests(unittest.TestCase):
                             self.assertEqual(bytes(instance.mem_read(instance.reg_read(EDX) - 8, 4)), b"\xff" * 4)
                             instance.mem_write(out, struct.pack("<I", instance.reg_read(EDX)))
                             return
-                        if address not in (native, native + 0x100, base + GETTER_RVA, base + FIND_RVA): return
+                        if address not in (native, native + 0x100, base + self.ui.getter, base + self.ui.find_text): return
                         self.assertEqual(instance.reg_read(EAX), obj)
                         if kind == "item":
                             self.assertEqual(address, native)
                             self.assertEqual(instance.reg_read(EDX), native_index)
                             self.assertEqual(instance.reg_read(ECX), out)
                         elif kind == "text":
-                            self.assertEqual(address, base + GETTER_RVA)
+                            self.assertEqual(address, base + self.ui.getter)
                             self.assertEqual(instance.reg_read(EDX), out)
                         elif kind == "indexof":
                             self.assertEqual(address, native + 0x100)
                             self.assertEqual(instance.reg_read(ECX), vmt)
                         else:
-                            self.assertEqual(address, base + FIND_RVA)
+                            self.assertEqual(address, base + self.ui.find_text)
                             self.assertEqual(instance.reg_read(ECX), initial[ECX])
                         native_calls.append(address)
                         if value == "native-index-error":
@@ -191,13 +199,13 @@ class SessionOptionTests(unittest.TestCase):
                                       UC_X86_REG_ESI as ESI, UC_X86_REG_EDI as EDI,
                                       UC_X86_REG_EBP as EBP, UC_X86_REG_ESP as ESP,
                                       UC_X86_REG_EFLAGS as FLAGS)
-        spec = json.loads((REPO / "patches/26.6.0.5560/session-values.json").read_text(encoding="utf-8"))
+        spec = json.loads((REPO / "patches" / self.version / "session-values.json").read_text(encoding="utf-8"))
         captions = [s for s in spec["sites"] if s["kind"] == "caption"]
         self.assertEqual(len(captions), 9)
         self.assertEqual({s["source_label"] for s in captions}, {"OK", "Cancel", "Save", "Close", "Create"})
         for base in (0x400000, 0x1400000):
             rva = 0x900000
-            payload, _, entries = assemble(rva, spec["sites"])
+            payload, _, entries = assemble(rva, spec["sites"], self.ui)
             for control, values in (CAPTION_LABELS | SETTEXT_LABELS).items():
                 kind = "caption" if control in CAPTION_LABELS else "settext"
                 cases = [x for pair in values for x in pair] + ["Other button", "OK extra", "Cancel ", "", None]
@@ -205,7 +213,7 @@ class SessionOptionTests(unittest.TestCase):
                     uc = Uc(UC_ARCH_X86, UC_MODE_32)
                     uc.mem_map(base + rva, (len(payload) + 0xfff) & ~0xfff)
                     uc.mem_write(base + rva, payload)
-                    uc.mem_map(base + (SETTER_RVA & ~0xfff), 0x1000)
+                    uc.mem_map(base + (self.ui.setter & ~0xfff), 0x1000)
                     uc.mem_map(0x3000000, 0x10000)
                     uc.mem_map(0x4000000, 0x10000)
                     pointer = 0
@@ -220,11 +228,11 @@ class SessionOptionTests(unittest.TestCase):
                     uc.reg_write(EDX, pointer)
                     reached = []
                     def hook(instance, address, size, user):
-                        if address == base + SETTER_RVA:
+                        if address == base + self.ui.setter:
                             reached.append(True)
                             instance.emu_stop()
                     uc.hook_add(UC_HOOK_CODE, hook)
-                    uc.emu_start(base + rva + entries[(control, kind, "")], base + SETTER_RVA + 1, count=30000)
+                    uc.emu_start(base + rva + entries[(control, kind, "")], base + self.ui.setter + 1, count=30000)
                     self.assertEqual(reached, [True])
                     for reg, number in initial.items(): self.assertEqual(uc.reg_read(reg), number)
                     actual = uc.reg_read(EDX)
@@ -237,6 +245,10 @@ class SessionOptionTests(unittest.TestCase):
                         self.assertEqual(actual, pointer)
                     if pointer:
                         self.assertEqual(bytes(uc.mem_read(pointer, len(text.encode("gbk")) + 1)), text.encode("gbk") + b"\0")
+
+
+class SessionOption267Tests(SessionOptionTests):
+    version = "26.7.0.5580"
 
 
 if __name__ == "__main__":

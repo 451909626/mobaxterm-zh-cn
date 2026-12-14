@@ -2,6 +2,7 @@
 from pathlib import Path
 import json
 import os
+import re
 import subprocess
 import tempfile
 
@@ -30,7 +31,7 @@ def embed_application_icon(launcher, source_exe):
     update_resources(launcher, read_application_icons(source_exe))
 
 
-def build_launcher(repo, output, executable_name=None, *, icon_from=None):
+def build_launcher(repo, output, executable_name=None, *, icon_from=None, localization_release=None):
     repo, output = Path(repo).resolve(), Path(output).resolve()
     if executable_name is not None:
         if (Path(executable_name).name != executable_name or "/" in executable_name
@@ -55,6 +56,11 @@ def build_launcher(repo, output, executable_name=None, *, icon_from=None):
     if source.count(marker) != 1:
         raise ValueError("Unexpected launcher source template")
     source = source.replace(marker, 'const string MainFile = "' + (executable_name or "") + '";')
+    if localization_release is not None:
+        marker = 'const string LocalizationRelease = "standalone";'
+        if source.count(marker) != 1 or not re.fullmatch(r"R[0-9]+\.[0-9]+", localization_release):
+            raise ValueError("Invalid launcher revision or source template")
+        source = source.replace(marker, 'const string LocalizationRelease = "' + localization_release + '";')
     generated = output / ".generated"
     generated.mkdir(exist_ok=True)
     temporary_source = generated / "MenuLauncher.cs"
